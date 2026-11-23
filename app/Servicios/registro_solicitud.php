@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 require_once __DIR__ . '/lista_solicitud.php';
+require_once __DIR__ . '/whatsapp.php';
 
 function validar_cliente_solicitud(array $entrada): array
 {
@@ -17,12 +18,11 @@ function validar_cliente_solicitud(array $entrada): array
     if (mb_strlen($datos['cliente_nombre'], 'UTF-8') < 3 || !preg_match('/\p{L}.*\s+\p{L}/u', $datos['cliente_nombre'])) {
         throw new InvalidArgumentException('Escribe tu nombre y apellidos.');
     }
-    $telefono = $datos['cliente_whatsapp'];
-    $digitos = preg_replace('/\D/', '', $telefono);
-    if (!preg_match('/\A\+?[0-9][0-9 ()-]*\z/', $telefono) || strlen($digitos) < 8 || strlen($digitos) > 15) {
-        throw new InvalidArgumentException('Escribe un WhatsApp válido, con entre 8 y 15 dígitos e indicativo del país cuando corresponda.');
+    $numero = normalizar_whatsapp_solicitud($entrada['cliente_whatsapp'] ?? null);
+    if ($numero === null) {
+        throw new InvalidArgumentException('Escribe un WhatsApp de 8 a 15 dígitos, sin cero inicial. Para números internacionales, incluye el indicativo del país.');
     }
-    $datos['cliente_whatsapp'] = (str_starts_with($telefono, '+') ? '+' : '') . $digitos;
+    $datos['cliente_whatsapp'] = '+' . $numero;
     if (!filter_var($datos['cliente_correo'], FILTER_VALIDATE_EMAIL)) {
         throw new InvalidArgumentException('Escribe un correo electrónico válido.');
     }

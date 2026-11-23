@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+require_once __DIR__ . '/whatsapp.php';
 
 const ESTADOS_SOLICITUD = ['Pendiente', 'En proceso', 'Atendida', 'Cancelada'];
 
@@ -91,14 +92,8 @@ function detalle_solicitud_panel(PDO $db, mixed $id): array
 
 function enlace_whatsapp_solicitud(mixed $telefono): ?string
 {
-    if (!is_string($telefono) || strlen($telefono) > 25) { return null; }
-    $telefono = trim($telefono);
-    if (!preg_match('/\A\+?[0-9][0-9 ()-]*\z/', $telefono)) { return null; }
-    $numero = preg_replace('/\D/', '', $telefono);
-    // Los números locales sin indicativo se interpretan como Costa Rica.
-    if (strlen($numero) === 8 && !str_starts_with($telefono, '+')) { $numero = '506' . $numero; }
-    if (!preg_match('/\A[1-9][0-9]{7,14}\z/', $numero)) { return null; }
-    return 'https://wa.me/' . $numero;
+    $numero = normalizar_whatsapp_solicitud($telefono);
+    return $numero === null ? null : 'https://wa.me/' . $numero;
 }
 
 function clase_estado_solicitud(string $estado): string

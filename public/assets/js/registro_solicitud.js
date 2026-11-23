@@ -10,10 +10,12 @@
     let enviando = false;
     const validar = () => {
         nombre.setCustomValidity(/\p{L}.*\s+\p{L}/u.test(nombre.value.trim()) ? '' : 'Escribe tu nombre y apellidos.');
-        const numero = telefono.value.trim();
+        // PHP admite espacios ASCII alrededor; otros separadores Unicode se rechazan.
+        const numero = telefono.value.replace(/^ +| +$/g, '');
         const digitos = numero.replace(/\D/g, '');
-        telefono.setCustomValidity(/^\+?[0-9][0-9 ()-]*$/.test(numero) && digitos.length >= 8 && digitos.length <= 15
-            ? '' : 'Escribe un WhatsApp válido de 8 a 15 dígitos.');
+        telefono.setCustomValidity(telefono.value.length <= 25 && !/[\x00-\x1F\x7F\u2028\u2029]/.test(telefono.value)
+            && /^\+?[1-9][0-9 ()-]*$/.test(numero) && digitos.length >= 8 && digitos.length <= 15
+            ? '' : 'Escribe un WhatsApp de 8 a 15 dígitos, sin cero inicial. Para números internacionales, incluye el indicativo del país.');
     };
     nombre.addEventListener('input', validar);
     telefono.addEventListener('input', validar);

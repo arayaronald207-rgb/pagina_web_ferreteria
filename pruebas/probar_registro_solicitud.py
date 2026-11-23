@@ -45,6 +45,7 @@ def main():
 
             context.route('**/*', proteger)
             page = context.new_page()
+            page.evaluate('(source) => { new Function(source); }', (ROOT / 'public/assets/js/registro_solicitud.js').read_text(encoding='utf-8'))
             errores = []
             page.on('pageerror', lambda error: errores.append(str(error)))
             page.goto(BASE + 'mi_solicitud.php')
@@ -102,6 +103,19 @@ def main():
             enviar.click()
             assert not envios_interceptados
             assert page.locator('#cliente_whatsapp').evaluate('(e) => !e.checkValidity()')
+            telefono = page.locator('#cliente_whatsapp')
+            for numero in ('+00000000', '00000000', '01234567', '+0123456789', '001234567890',
+                           '++50688888888', '1234567', '+1234567890123456', '8888AB8888',
+                           '+50688888888?text=hola', '\u00a088888888', '88888888\u2028', '88888888\u2029', '８８８８８８８８'):
+                telefono.fill(numero)
+                assert telefono.evaluate('(e) => !e.checkValidity()'), numero
+                enviar.click()
+                assert not envios_interceptados, numero
+            for numero in ('8888-8888', ' 8888 8888 ', '+506 8888-8888', '50688888888',
+                           '+1 (202) 555-0123', '+44 20 7946 0958', '+34 612 345 678',
+                           '+52 55 1234 5678', '+39 06 6982 1234', '+12345678', '+123456789012345'):
+                telefono.fill(numero)
+                assert telefono.evaluate('(e) => e.checkValidity()'), numero
             page.locator('#cliente_whatsapp').fill('+506 8888 8888')
             for width in (320, 375, 768, 1366):
                 page.set_viewport_size({'width': width, 'height': 900})
@@ -179,6 +193,7 @@ def main():
             browser.close()
             assert estado_mysql() == antes, 'Cambió MySQL durante las pruebas; revisar actividad concurrente'
     print('OK: preparación real en XAMPP, resumen, sesión privada, CSRF y validaciones sin insertar solicitudes.')
+    print('OK: sintaxis JavaScript y teléfonos locales/internacionales; ceros iniciales y formatos inválidos bloqueados en el navegador.')
     print('OK: navegador a 320/375/768/1366 px, errores y red sin pérdida de lista; confirmación simulada y recarga sin doble limpieza.')
     print('OK: huellas de productos, categorías, solicitudes y detalle idénticas. Ninguna solicitud ficticia en MySQL.')
 

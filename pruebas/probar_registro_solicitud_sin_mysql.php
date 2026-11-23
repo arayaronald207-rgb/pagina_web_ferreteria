@@ -3,6 +3,7 @@
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require_once __DIR__ . '/../app/Servicios/registro_solicitud.php';
+require_once __DIR__ . '/../app/Servicios/solicitudes.php';
 
 // Dobles en memoria. No carga conexion.php ni abre MySQL.
 class ConsultaRegistroPrueba extends PDOStatement
@@ -62,6 +63,36 @@ function rechazar_registro(callable $operacion): void
 $cliente = ['cliente_nombre' => 'María Prueba', 'cliente_whatsapp' => '+506 8888-8888', 'cliente_correo' => 'ficticio@example.test', 'observaciones' => "Primera línea\nSegunda línea"];
 $lista = [['id_producto' => 7, 'cantidad' => 2], ['id_producto' => 9, 'cantidad' => 3], ['id_producto' => 7, 'cantidad' => 1]];
 comprobar_registro(validar_cliente_solicitud($cliente)['cliente_whatsapp'] === '+50688888888', 'Normalización teléfono');
+$telefonos_validos = [
+    ['8888-8888', '50688888888'],
+    [' 8888 8888 ', '50688888888'],
+    ['+506 8888-8888', '50688888888'],
+    ['50688888888', '50688888888'],
+    ['+1 (202) 555-0123', '12025550123'],
+    ['+44 20 7946 0958', '442079460958'],
+    ['+34 612 345 678', '34612345678'],
+    ['+52 55 1234 5678', '525512345678'],
+    ['+39 06 6982 1234', '390669821234'],
+    ['+12345678', '12345678'], // Ocho dígitos con + conservan el indicativo explícito.
+    ['+123456789012345', '123456789012345'],
+    ['8888' . str_repeat(' ', 17) . '8888', '50688888888'], // Límite de 25 caracteres.
+];
+foreach ($telefonos_validos as [$telefono, $numero]) {
+    $normalizado = validar_cliente_solicitud(array_replace($cliente, ['cliente_whatsapp' => $telefono]))['cliente_whatsapp'];
+    comprobar_registro($normalizado === '+' . $numero, 'Almacenamiento en formato internacional');
+    comprobar_registro(enlace_whatsapp_solicitud($telefono) === 'https://wa.me/' . $numero, 'Enlace de formatos actuales y anteriores');
+    comprobar_registro(enlace_whatsapp_solicitud($normalizado) === 'https://wa.me/' . $numero, 'Todo número aceptado y guardado genera el mismo enlace');
+    comprobar_registro(validar_cliente_solicitud(array_replace($cliente, ['cliente_whatsapp' => $normalizado]))['cliente_whatsapp'] === $normalizado, 'Normalización idempotente');
+}
+foreach (['+00000000', '00000000', '0000-0000', '01234567', '+0123456789', '001234567890',
+    '', '+', '++50688888888', '1234567', '+1234567890123456', '8888AB8888', '+50688888888?text=hola',
+    '8888-8888 ext 12', str_repeat(' ', 18) . '88888888', "8888\t8888", "88888888\n", "88888888\0",
+    "\u{00A0}88888888", "88888888\u{2028}", "88888888\u{2029}", '８８８８８８８８', [], null, 88888888] as $telefono) {
+    $db = new ConexionRegistroPrueba();
+    rechazar_registro(fn() => registrar_solicitud($db, array_replace($cliente, ['cliente_whatsapp' => $telefono]), $lista));
+    comprobar_registro($db->inicios === 0 && $db->ejecuciones === [], 'Teléfono inválido rechazado antes de acceder a datos');
+    comprobar_registro(enlace_whatsapp_solicitud($telefono) === null, 'Registro y panel rechazan el mismo formato');
+}
 foreach ([
     ['cliente_nombre', ''], ['cliente_nombre', 'María'], ['cliente_nombre', []], ['cliente_nombre', str_repeat('A', 121)],
     ['cliente_nombre', "Nombre\0Apellido"], ['cliente_nombre', "\xFF"], ['cliente_whatsapp', '123'], ['cliente_whatsapp', '1234567890123456'],
@@ -76,6 +107,7 @@ comprobar_registro($id === 314 && $db->commits === 1 && !$db->activa, 'ID verdad
 comprobar_registro(count($db->cabeceras) === 1 && count($db->detalles) === 2, 'Una cabecera y dos líneas sin duplicados');
 comprobar_registro($db->detalles[0] === [314, 7, 'Nombre original', 3], 'Nombre desde SQL y cantidad agrupada');
 comprobar_registro($db->cabeceras[0]['observaciones'] === null, 'Observaciones opcionales');
+comprobar_registro($db->cabeceras[0]['cliente_whatsapp'] === '+50688888888', 'La transacción recibe el teléfono normalizado');
 comprobar_registro(str_contains($db->ejecuciones[0][0], 'p.visible = 1') && str_contains($db->ejecuciones[0][0], 'c.visible = 1') && str_contains($db->ejecuciones[0][0], 'FOR UPDATE'), 'Visibilidades bloqueadas');
 comprobar_registro($db->ejecuciones[0][1] === [7, 9], 'IDs parametrizados');
 comprobar_registro(str_contains($db->ejecuciones[1][0], "'Pendiente', CURRENT_TIMESTAMP"), 'Estado y fecha en SQL');
