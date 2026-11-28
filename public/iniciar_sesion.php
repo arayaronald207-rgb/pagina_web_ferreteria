@@ -29,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $segundos_espera = actualizar_limite_inicio_sesion('consultar');
 
             if ($segundos_espera > 0) {
+                error_log('[El Cruce Digital][autenticacion] Inicio bloqueado por limite de intentos. Espera restante: ' . $segundos_espera . ' segundos.');
                 $mensaje_error = 'No se pudo iniciar sesión. Inténtalo nuevamente más tarde.';
             } else {
                 $correo_valido = is_string($correo_recibido)
@@ -73,7 +74,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $mensaje_error = 'No se pudo iniciar sesión. Verifica tus datos e inténtalo nuevamente.';
             }
         } catch (Throwable $error) {
-            error_log('No se pudo procesar el inicio de sesión.');
+            // Evitar mensajes y trazas que puedan contener credenciales o datos de consultas.
+            error_log(sprintf(
+                '[El Cruce Digital][autenticacion] No se pudo procesar el inicio de sesion. Tipo: %s; codigo: %s; origen: %s:%d.',
+                get_class($error),
+                $error->getCode(),
+                basename($error->getFile()),
+                $error->getLine()
+            ));
             $mensaje_error = 'No fue posible procesar el inicio de sesión. Inténtalo más tarde.';
         }
     }
