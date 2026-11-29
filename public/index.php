@@ -55,7 +55,7 @@ function escapar_portada(string $valor): string
                     <div class="portada-acciones">
                         <a class="boton boton--principal" href="catalogo.php">Explorar productos <span aria-hidden="true">→</span></a>
                     </div>
-                    <button class="portada-cotizacion" type="button" disabled>Solicitar cotización <span>Próximamente</span></button>
+                    <a class="portada-cotizacion" href="mi_solicitud.php">Solicitar cotización <span>Mi solicitud</span></a>
                 </div>
                 <figure class="portada-local">
                     <img src="assets/images/portada_ferre.jpeg"

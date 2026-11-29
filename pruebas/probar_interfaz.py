@@ -25,11 +25,14 @@ PHP = shutil.which('php') or r'C:\xampp2\php\php.exe'
 CHROME = os.environ.get('CRUCE_CHROME', r'C:\Program Files\Google\Chrome\Application\chrome.exe')
 ARTIFACTS = Path(tempfile.mkdtemp(prefix='el-cruce-visual-'))
 ERRORS = []
+CHECKS_PASSED = 0
 
 
 def check(condition, message):
+    global CHECKS_PASSED
     if not condition:
         raise AssertionError(message)
+    CHECKS_PASSED += 1
 
 
 def layout(page):
@@ -390,6 +393,41 @@ def run_admin(browser, base):
     print('OK: tabla, edición, validación y confirmación de eliminación', flush=True)
 
 
+def run_credential_revocation(browser, base, root, fixture_hash):
+    connection = root / 'config/conexion.php'
+    original = connection.read_text(encoding='utf-8')
+    context = browser.new_context()
+    context.route('**/*', lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+    try:
+        page = context.new_page()
+        page.goto(base + 'iniciar_sesion.php')
+        page.locator('#correo').fill('fixture@example.test')
+        page.locator('#contrasena').fill('Fixture-Only-123')
+        page.locator('.acceso-boton').click()
+        check(page.url.endswith('administracion.php'), 'Revocación: falta sesión autenticada inicial')
+        page.goto(base + 'categorias.php')
+        check(page.url.endswith('categorias.php'), 'El hash estable no conserva la sesión entre peticiones')
+        # Solo esta prueba negativa cambia deliberadamente la credencial temporal.
+        changed_hash = subprocess.check_output(
+            [PHP, '-r', "echo password_hash('Fixture-Changed-456', PASSWORD_DEFAULT);"], text=True).strip()
+        check(bool(changed_hash) and changed_hash != fixture_hash, 'No se generó una credencial distinta')
+        check(original.count(fixture_hash) == 1, 'La credencial debe aparecer una vez en la fixture')
+        connection.write_text(original.replace(fixture_hash, changed_hash), encoding='utf-8')
+        response = page.goto(base + 'administracion.php')
+        redirected = response.request.redirected_from
+        check(redirected is not None and redirected.response().status == 303,
+              'El cambio de hash debe revocar el acceso con HTTP 303')
+        check(page.url.endswith('iniciar_sesion.php'), 'Cambiar el hash no revoca la sesión anterior')
+        # Restaurar la credencial no debe resucitar la sesión que fue revocada.
+        connection.write_text(original, encoding='utf-8')
+        page.goto(base + 'categorias.php')
+        check(page.url.endswith('iniciar_sesion.php'), 'La sesión revocada recuperó acceso sin autenticarse')
+    finally:
+        connection.write_text(original, encoding='utf-8')
+        context.close()
+    print('OK: hash estable y revocación al cambiar la credencial aislada', flush=True)
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix='el-cruce-fixture-') as directory:
         root = Path(directory)
@@ -402,6 +440,10 @@ def main():
             shutil.copy2(ROOT / relative, destination)
         shutil.copytree(ROOT / 'public/assets', root / 'public/assets')
         (root / 'config').mkdir()
+        # Una credencial por ejecución, reutilizada al reconstruir SQLite en cada petición.
+        fixture_hash = subprocess.check_output(
+            [PHP, '-r', "echo password_hash('Fixture-Only-123', PASSWORD_DEFAULT);"], text=True).strip()
+        check(bool(fixture_hash), 'No se generó el hash de la contraseña de prueba')
         (root / 'config/conexion.php').write_text('''<?php
 function obtener_conexion(): PDO {
     static $db;
@@ -411,7 +453,7 @@ function obtener_conexion(): PDO {
     $db->exec('CREATE TABLE categorias (id_categoria INTEGER PRIMARY KEY, nombre TEXT)');
     $db->exec('CREATE TABLE productos (id_producto INTEGER PRIMARY KEY, id_categoria INTEGER, nombre TEXT, descripcion TEXT, imagen TEXT, visible INTEGER, codigo TEXT)');
     $db->exec('CREATE TABLE usuarios (id_usuario INTEGER PRIMARY KEY, nombre TEXT, correo TEXT, rol TEXT, activo INTEGER, clave_hash TEXT)');
-    $db->prepare("INSERT INTO usuarios VALUES (1, 'Personal de prueba', 'fixture@example.test', 'administrador', 1, ?)")->execute([password_hash('Fixture-Only-123', PASSWORD_DEFAULT)]);
+    $db->prepare("INSERT INTO usuarios VALUES (1, 'Personal de prueba', 'fixture@example.test', 'administrador', 1, ?)")->execute(['__FIXTURE_PASSWORD_HASH__']);
     $db->exec('CREATE TABLE solicitudes (estado TEXT)');
     if (isset($_GET['fixture_vacia'])) return $db;
     $insertar = $db->prepare('INSERT INTO categorias VALUES (?, ?)');
@@ -419,7 +461,7 @@ function obtener_conexion(): PDO {
     $db->exec("INSERT INTO productos VALUES (1,2,'Martillo de prueba','Producto ficticio de prueba',NULL,1,'COD-1'),(2,1,'Brocha','Producto ficticio de prueba',NULL,1,'COD-2'),(3,5,'Producto oculto','No publicar',NULL,0,'COD-3')");
     return $db;
 }
-''', encoding='utf-8')
+'''.replace('__FIXTURE_PASSWORD_HASH__', fixture_hash), encoding='utf-8')
         # Esta entrada existe solo en la copia temporal: nunca se publica ni usa MySQL.
         (root / 'public/fixture_sesion.php').write_text('''<?php
 require __DIR__ . '/../app/Servicios/autenticacion.php';
@@ -450,12 +492,14 @@ echo 'OK';
                         run(browser, base)
                         run_megamenu_interactions(browser, base)
                         run_admin(browser, base)
+                        run_credential_revocation(browser, base, root, fixture_hash)
                     finally:
                         browser.close()
             finally:
                 server.terminate()
                 server.wait(timeout=10)
-    print(json.dumps({'capturas': str(ARTIFACTS), 'mysql': 'no utilizado'}, ensure_ascii=False))
+    print(json.dumps({'capturas': str(ARTIFACTS), 'mysql': 'no utilizado',
+                      'comprobaciones_aprobadas': CHECKS_PASSED}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
