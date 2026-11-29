@@ -1,8 +1,20 @@
-<FilesMatch "^\.env(?:\..*)?$">
+# Impedir listados automaticos; conservar acceso a archivos publicos.
+Options -Indexes
+
+# Archivos ocultos, configuracion local, registros y respaldos.
+<FilesMatch "(?i)(?:^\.|^(?:error_log|php_errorlog)$|^(?:config|database|db|credentials)\.local\.|\.(?:log|sql|sqlite3?|db|dump|ini|bak|old|orig|tmp|temp|sw[op]|xls|xlsx|xlsm|xlsb)(?:[.-].*)?$|~$)">
     Require all denied
 </FilesMatch>
 
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteRule ^(?:\.git|app|base_datos|config|rutas|almacenamiento|pruebas)(?:/|$) - [F,L]
-</IfModule>
+# mod_rewrite debe estar disponible.
+RewriteEngine On
+
+# Bloquear componentes ocultos de la ruta.
+# Reservar .well-known para mecanismos del alojamiento, como certificados.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
+
+# Carpetas privadas situadas en la raiz del proyecto.
+RewriteRule ^(?:app|base_datos|config|rutas|almacenamiento|pruebas|tmp|temp|logs|respaldos|backups|vendor|node_modules)(?:/|$) - [F,L,NC]
+
+# Documentacion interna de la raiz.
+RewriteRule ^README\.md(?:/|$) - [F,L,NC]
