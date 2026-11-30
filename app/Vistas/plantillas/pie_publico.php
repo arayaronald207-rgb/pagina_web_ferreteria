@@ -1,3 +1,10 @@
+<?php
+
+$direccion_tienda = 'San José, Pérez Zeledón, Platanares, contiguo al Supermercado El Cruce, Mollejones, Costa Rica.';
+// El mapa se inserta solo al pulsar el botón; su URL queda aquí y no en el JavaScript.
+$mapa_src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3938.1804566208284!2d-83.6416675!3d9.2281516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa153559c8ea60f%3A0x928e0d2244812430!2sFerreter%C3%ADa%20el%20Cruce!5e0!3m2!1ses!2scr!4v1794583019693!5m2!1ses!2scr';
+$mapa_titulo = 'Ubicación de Ferretería El Cruce en Mollejones de Platanares, Pérez Zeledón';
+?>
 <footer class="pie-pagina">
     <div class="contenedor pie-pagina__interior">
         <section class="pie-pagina__contacto" id="contacto" aria-labelledby="titulo-contacto">
@@ -5,7 +12,7 @@
             <h2 id="titulo-contacto">FERRETERÍA EL CRUCE</h2>
             <address class="pie-pagina__dato">
                 <span class="pie-pagina__etiqueta">Dirección</span>
-                <p>San José, Pérez Zeledón, Platanares, contiguo al Supermercado El Cruce, Mollejones, Costa Rica.</p>
+                <p><?= htmlspecialchars($direccion_tienda, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
             </address>
             <div class="pie-pagina__dato">
                 <span class="pie-pagina__etiqueta">Teléfono</span>
@@ -25,14 +32,14 @@
             </div>
         </section>
         <div class="mapa-ubicacion">
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3938.1804566208284!2d-83.6416675!3d9.2281516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa153559c8ea60f%3A0x928e0d2244812430!2sFerreter%C3%ADa%20el%20Cruce!5e0!3m2!1ses!2scr!4v1794583019693!5m2!1ses!2scr"
-                title="Ubicación de Ferretería El Cruce en Mollejones de Platanares, Pérez Zeledón"
-                width="600" height="450"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-            </iframe>
+            <div class="mapa-ubicacion__recuadro">
+                <span class="pie-pagina__etiqueta">Ubicación</span>
+                <p class="mapa-ubicacion__direccion"><?= htmlspecialchars($direccion_tienda, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+                <button class="mapa-ubicacion__boton" type="button"
+                    data-mapa-src="<?= htmlspecialchars($mapa_src, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+                    data-mapa-titulo="<?= htmlspecialchars($mapa_titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+                    hidden>Ver mapa aquí</button>
+            </div>
         </div>
     </div>
     <div class="contenedor pie-pagina__inferior">

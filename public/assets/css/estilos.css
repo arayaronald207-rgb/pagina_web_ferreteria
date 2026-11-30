@@ -385,6 +385,53 @@ a {
     border-radius: 3px;
 }
 
+/* Ocupa la misma altura que el mapa para que el pie no cambie al cargarlo. */
+.mapa-ubicacion__recuadro {
+    display: flex;
+    height: clamp(280px, 25vw, 360px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    padding: clamp(20px, 3vw, 32px);
+}
+
+.mapa-ubicacion__direccion {
+    max-width: 44ch;
+    margin: 0;
+    color: #f3f6f8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.mapa-ubicacion__boton {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-top: 6px;
+    padding: 10px 15px;
+    border: 1px solid #ffffff70;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--blanco);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mapa-ubicacion__boton[hidden] {
+    display: none;
+}
+
+.mapa-ubicacion__boton:hover {
+    background: #ffffff14;
+}
+
+.mapa-ubicacion__boton:focus-visible {
+    outline-color: var(--blanco);
+}
+
 :focus-visible {
     outline: 3px solid var(--rojo);
     outline-offset: 3px;

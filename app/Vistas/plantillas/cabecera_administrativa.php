@@ -15,7 +15,7 @@
 <header class="panel-cabecera">
     <div class="panel-ancho panel-cabecera__interior">
         <a class="panel-marca" href="administracion.php" aria-label="FERRETERÍA EL CRUCE, panel administrativo">
-            <img src="assets/images/logo_ferreteria.png" alt="Logotipo oficial de FERRETERÍA EL CRUCE" width="76" height="64">
+            <img src="assets/images/logo_ferreteria_176.png" alt="Logotipo oficial de FERRETERÍA EL CRUCE" width="76" height="64">
             <span>FERRETERÍA EL CRUCE<small>Administración</small></span>
         </a>
         <div class="panel-cuenta">

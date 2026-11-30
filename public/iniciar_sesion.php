@@ -104,7 +104,7 @@ $mensaje_error_html = htmlspecialchars($mensaje_error, ENT_QUOTES | ENT_SUBSTITU
 <body class="acceso-cuerpo">
     <main class="acceso-contenedor">
         <a class="acceso-marca" href="index.php" aria-label="Volver a FERRETERÍA EL CRUCE">
-            <img src="assets/images/logo_ferreteria.png" alt="Logotipo oficial de FERRETERÍA EL CRUCE">
+            <img src="assets/images/logo_ferreteria_176.png" alt="Logotipo oficial de FERRETERÍA EL CRUCE" width="88" height="74">
         </a>
         <section class="acceso-tarjeta" aria-labelledby="titulo-acceso">
             <p class="acceso-ceja">ÁREA PRIVADA</p>

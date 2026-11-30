@@ -149,3 +149,23 @@
     cabecera.classList.add('cabecera--interactiva');
     actualizarAltura();
 })();
+
+// El mapa de Google se carga solo cuando la persona lo pide: así ninguna visita
+// descarga el iframe ni hace peticiones a Google. Sin JavaScript queda la dirección.
+(() => {
+    const boton = document.querySelector('[data-mapa-src]');
+    if (!boton) return;
+    boton.hidden = false;
+    boton.addEventListener('click', () => {
+        const mapa = document.createElement('iframe');
+        mapa.src = boton.dataset.mapaSrc;
+        mapa.title = boton.dataset.mapaTitulo;
+        mapa.width = '600';
+        mapa.height = '450';
+        mapa.referrerPolicy = 'strict-origin-when-cross-origin';
+        mapa.allowFullscreen = true;
+        boton.closest('.mapa-ubicacion__recuadro').replaceWith(mapa);
+        // El botón desaparece: el foco pasa al mapa en lugar de perderse.
+        mapa.focus();
+    }, { once: true });
+})();

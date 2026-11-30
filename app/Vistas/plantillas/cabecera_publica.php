@@ -12,7 +12,7 @@ $error_categorias_navegacion = $error_categorias_navegacion ?? false;
             <span></span><span></span><span></span>
         </button>
         <a class="marca" href="index.php#inicio" aria-label="FERRETERÍA EL CRUCE, inicio">
-            <img class="marca__logo" src="assets/images/logo_ferreteria.png" alt="Logotipo oficial de FERRETERÍA EL CRUCE">
+            <img class="marca__logo" src="assets/images/logo_ferreteria_176.png" alt="Logotipo oficial de FERRETERÍA EL CRUCE" width="76" height="64">
         </a>
 
         <form class="buscador" role="search" aria-label="Buscar productos" method="get" action="catalogo.php">
