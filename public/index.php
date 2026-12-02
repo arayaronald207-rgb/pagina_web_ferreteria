@@ -22,6 +22,17 @@ try {
 }
 $error_categorias_navegacion = $error_categorias_portada;
 
+// Ejemplos por nombre exacto; una categoría sin entrada se muestra sin esta línea.
+$ejemplos_categorias = [
+    'Agrícola y jardín' => 'Machetes, motoguadaña, bomba para fumigar',
+    'Construcción' => 'Cemento, varilla, block',
+    'Electricidad' => 'Cable, breakers, tomacorrientes',
+    'Fontanería' => 'Tubo PVC, llave de paso, ducha eléctrica',
+    'Herramientas eléctricas' => 'Taladros, esmeriladoras, sierras',
+    'Herramientas manuales' => 'Martillos, alicates, destornilladores',
+    'Pinturas y accesorios' => 'Pintura, brochas, rodillos',
+];
+
 function escapar_portada(string $valor): string
 {
     return htmlspecialchars($valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -70,9 +81,8 @@ function escapar_portada(string $valor): string
         <section class="portada-categorias contenedor" aria-labelledby="titulo-categorias" id="categorias-destacadas">
             <div class="portada-seccion-cabecera" data-revelar>
                 <div>
-                    <p class="portada-etiqueta">Encuentra lo que necesitas</p>
                     <h2 id="titulo-categorias">Explora por categoría</h2>
-                    <p>Un punto de partida para tu próximo proyecto.</p>
+                    <p>Materiales y herramientas para la casa, la obra y la finca.</p>
                 </div>
                 <a class="portada-enlace" href="catalogo.php">Ver catálogo completo <span aria-hidden="true">→</span></a>
             </div>
@@ -86,13 +96,18 @@ function escapar_portada(string $valor): string
             <?php else: ?>
                 <div class="portada-categorias__rejilla">
                     <?php foreach ($categorias_portada as $categoria_portada): ?>
+                        <?php $ejemplos = $ejemplos_categorias[$categoria_portada['nombre']] ?? null; ?>
                         <a class="categoria-destacada" data-revelar href="catalogo.php?categoria=<?= rawurlencode($categoria_portada['nombre']) ?>#productos">
                             <span class="categoria-destacada__visual" aria-hidden="true"></span>
                             <div class="categoria-destacada__contenido">
                                 <span class="categoria-destacada__etiqueta">Explora el catálogo</span>
                                 <h3><?= escapar_portada($categoria_portada['nombre']) ?></h3>
-                                <span class="categoria-destacada__accion">Ver productos <span aria-hidden="true">→</span></span>
+                                <?php if ($ejemplos !== null): ?>
+                                    <p class="categoria-destacada__ejemplos"><?= escapar_portada($ejemplos) ?></p>
+                                <?php endif; ?>
+                                <span class="categoria-destacada__accion">Ver productos</span>
                             </div>
+                            <span class="categoria-destacada__flecha" aria-hidden="true"><span>→</span></span>
                         </a>
                     <?php endforeach; ?>
                 </div>

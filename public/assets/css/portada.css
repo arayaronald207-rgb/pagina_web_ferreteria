@@ -29,22 +29,61 @@
 .portada-categorias { padding-block: clamp(40px, 5vw, 80px); }
 .portada-seccion-cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 28px; }
 .portada-seccion-cabecera > div { min-width: 0; }
-.portada-seccion-cabecera .portada-etiqueta { color: var(--rojo-texto); }
 .portada-seccion-cabecera h2 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .portada-seccion-cabecera p:last-child { margin: 14px 0 0; color: var(--gris-texto); line-height: 1.65; font-size: 16px; }
 .portada-categorias__rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 .categoria-destacada {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
     min-width: 0;
-    padding: 16px;
+    padding: 20px;
     border: 1px solid var(--linea);
     border-radius: var(--radio-control);
-    background: var(--blanco);
+    /* La línea roja es un fondo: respeta las esquinas redondeadas sin recortar el contorno de foco. */
+    background: var(--blanco) linear-gradient(var(--rojo-texto), var(--rojo-texto)) left bottom / 0 3px no-repeat;
     color: var(--azul-profundo);
+    transition: transform var(--duracion-interaccion) ease-out, border-color var(--duracion-interaccion) ease-out, background-size var(--duracion-interaccion) ease-out;
 }
-.categoria-destacada:hover { border-color: var(--azul); }
 .categoria-destacada__visual, .categoria-destacada__etiqueta { display: none; }
+.categoria-destacada__contenido { display: flex; flex: 1 1 0; flex-direction: column; align-items: flex-start; min-width: 0; }
 .categoria-destacada h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
-.categoria-destacada__accion { color: var(--azul); font-size: 14px; font-weight: 700; }
+.categoria-destacada__ejemplos { margin: 0 0 14px; color: var(--gris-texto); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.categoria-destacada__accion { margin-top: auto; color: var(--azul); font-size: 14px; font-weight: 700; }
+.categoria-destacada__flecha {
+    display: flex;
+    flex: none;
+    align-items: center;
+    align-self: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--azul);
+    border-radius: 50%;
+    color: var(--azul);
+    font-size: 20px;
+    line-height: 1;
+    transition: background-color var(--duracion-interaccion) ease-out, color var(--duracion-interaccion) ease-out;
+}
+.categoria-destacada__flecha span { display: block; transition: transform var(--duracion-interaccion) ease-out; }
+.categoria-destacada:focus-visible { border-color: var(--azul); background-size: 100% 3px; transform: translateY(-2px); }
+.categoria-destacada:focus-visible .categoria-destacada__flecha { background-color: var(--azul); color: var(--blanco); }
+.categoria-destacada:focus-visible .categoria-destacada__flecha span { transform: translateX(3px); }
+@media (hover: hover) {
+    .categoria-destacada:hover { border-color: var(--azul); background-size: 100% 3px; transform: translateY(-2px); }
+    .categoria-destacada:hover .categoria-destacada__flecha { background-color: var(--azul); color: var(--blanco); }
+    .categoria-destacada:hover .categoria-destacada__flecha span { transform: translateX(3px); }
+    /* Cubre los 2 px que deja libres la tarjeta al subir, para que no parpadee en el borde inferior. */
+    .categoria-destacada:hover::after { position: absolute; top: 100%; right: 0; left: 0; height: 4px; content: ""; }
+}
+.categoria-destacada:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+    .categoria-destacada, .categoria-destacada__flecha, .categoria-destacada__flecha span { transition: none; }
+    .categoria-destacada:hover, .categoria-destacada:focus-visible, .categoria-destacada:active,
+    .categoria-destacada:hover .categoria-destacada__flecha span,
+    .categoria-destacada:focus-visible .categoria-destacada__flecha span { transform: none; }
+}
 .portada-vacio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(24px, 3vw, 44px); border: 1px solid var(--linea); border-left: 4px solid var(--rojo); background: var(--blanco); border-radius: var(--radio-control); }
 .portada-vacio > div { flex: 1 1 360px; min-width: 0; }
 .portada-vacio h3 { margin: 0 0 12px; font-size: clamp(22px, 2vw, 28px); line-height: 1.25; overflow-wrap: anywhere; }
