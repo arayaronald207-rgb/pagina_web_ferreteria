@@ -84,7 +84,7 @@ def main():
                 rects = page.locator('.catalogo__rejilla > .col').evaluate_all('(es) => es.map(e => ({top:e.getBoundingClientRect().top,width:e.getBoundingClientRect().width}))')
                 assert sum(abs(r['top']-rects[0]['top'])<1 for r in rects)==columnas, (ancho,rects)
                 boton = page.locator('[data-agregar-solicitud]').first
-                assert boton.bounding_box()['width'] == 48
+                assert boton.bounding_box()['height'] == 48  # El botón redondo pasó a botón con texto: se mantiene el alto de 48 px.
                 expect(boton).to_have_attribute('title','Agregar a solicitud')
                 expect(boton).to_have_attribute('aria-label', re.compile('Agregar a solicitud: .+'))
                 if ancho in (390,1440):
@@ -112,7 +112,7 @@ def main():
             # Los enlaces de detalle conservan página y permiten volver a los resultados.
             page.locator('.producto__detalles').first.click()
             boton = page.locator('[data-agregar-solicitud]')
-            expect(boton).to_contain_text('Agregar a solicitud')
+            expect(boton).to_contain_text('Agregar a mi solicitud')  # El texto del botón del detalle cambió en el rediseño.
             expect(boton.locator('.solicitud-icono-carrito')).to_be_visible()
             boton.click()
             expect(boton).to_have_class(re.compile('solicitud-boton--agregado'))

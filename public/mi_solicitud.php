@@ -51,7 +51,7 @@ catch (Throwable $error) { $error_categorias_navegacion = true; error_log('No se
             </div>
             <div class="solicitud__vacia" id="solicitud-vacia" hidden>
                 <h2>Tu lista está vacía</h2>
-                <p>Explora el catálogo y utiliza «Agregar a solicitud» para comenzar.</p>
+                <p>Explora el catálogo y utiliza «Agregar» para comenzar.</p>
                 <a class="solicitud-boton" href="catalogo.php">Explorar productos</a>
             </div>
             <div class="solicitud__barra">

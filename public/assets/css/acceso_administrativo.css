@@ -39,8 +39,8 @@
 
 .acceso-ceja {
     margin: 0 0 10px;
-    color: var(--rojo);
-    font-size: 10px;
+    color: var(--rojo-texto);
+    font-size: 12px;
     font-weight: 750;
 }
 
@@ -90,7 +90,7 @@
     width: 100%;
     min-height: 46px;
     padding: 0 12px;
-    border: 1px solid #cbd5de;
+    border: 1px solid var(--borde-control);
     border-radius: 3px;
     background: #fbfcfd;
     color: var(--azul-profundo);
@@ -108,7 +108,7 @@
     border-radius: 3px;
     background: var(--azul);
     color: var(--blanco);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     transition: background 160ms ease, transform 160ms ease;
@@ -121,7 +121,7 @@
 
 .acceso-volver {
     color: var(--azul);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 650;
     text-decoration: underline;
     text-decoration-color: #15365755;

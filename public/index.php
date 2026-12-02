@@ -55,7 +55,7 @@ function escapar_portada(string $valor): string
                     <div class="portada-acciones">
                         <a class="boton boton--principal" href="catalogo.php">Explorar productos <span aria-hidden="true">→</span></a>
                     </div>
-                    <a class="portada-cotizacion" href="mi_solicitud.php">Solicitar cotización <span>Mi solicitud</span></a>
+                    <a class="portada-cotizacion" href="mi_solicitud.php">Solicitud de proforma <span>Mi solicitud</span></a>
                 </div>
                 <figure class="portada-local">
                     <img src="assets/images/portada_ferre.jpeg"
@@ -91,7 +91,7 @@ function escapar_portada(string $valor): string
                             <div class="categoria-destacada__contenido">
                                 <span class="categoria-destacada__etiqueta">Explora el catálogo</span>
                                 <h3><?= escapar_portada($categoria_portada['nombre']) ?></h3>
-                                <span class="categoria-destacada__accion">Explorar categoría <span aria-hidden="true">→</span></span>
+                                <span class="categoria-destacada__accion">Ver productos <span aria-hidden="true">→</span></span>
                             </div>
                         </a>
                     <?php endforeach; ?>
