@@ -162,7 +162,7 @@ require __DIR__ . '/../app/Vistas/plantillas/cabecera_administrativa.php';
 <?php endif; ?>
 <?php if ($formulario !== null): ?>
 <section class="card panel-tarjeta panel-producto-formulario" aria-labelledby="formulario-titulo">
-    <h2 id="formulario-titulo"><?= $id_edicion === null ? 'Nuevo producto' : 'Editar producto' ?></h2>
+    <h2 id="formulario-titulo"><?= $id_edicion === null ? 'Nuevo producto' : 'Editar producto' . (trim((string) $formulario['codigo']) !== '' ? ': ' . escapar_panel($formulario['codigo']) : '') ?></h2>
     <?php if ($categorias === []): ?><p class="alert alert-warning">Primero debes <a href="categorias.php">registrar una categoría</a>.</p><?php endif; ?>
     <form action="<?= $accion_formulario ?>" method="post" enctype="multipart/form-data" class="row g-3">
         <input type="hidden" name="token_csrf" value="<?= escapar_panel(obtener_token_csrf()) ?>">

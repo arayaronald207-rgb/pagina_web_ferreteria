@@ -9,6 +9,7 @@
         <div class="col-12 col-md-4" id="masiva-destino"><label class="form-label" for="masiva-categoria">Categoría destino</label><select class="form-select" id="masiva-categoria"><option value="">Selecciona una categoría</option><?php foreach ($categorias as $categoria): ?><option value="<?= (int) $categoria['id_categoria'] ?>"><?= escapar_panel($categoria['nombre']) ?></option><?php endforeach; ?></select></div>
         <div class="col-12 panel-acciones"><button type="button" class="btn btn-primary panel-boton" id="masiva-revisar" disabled>Revisar acción</button><button type="button" class="btn btn-outline-primary panel-boton" id="masiva-limpiar">Limpiar selección</button><a href="categorias.php" class="btn btn-outline-primary panel-boton">Administrar categorías</a></div>
     </div>
+    <p class="panel-ayuda mt-3 mb-0">Marca productos en la tabla para usar estas acciones.</p>
     <p class="alert alert-danger mt-3" id="masiva-error" role="alert" hidden></p>
     <button type="button" class="btn btn-outline-primary panel-boton" id="masiva-sincronizar" hidden>Revisar estado y recuperar controles</button>
     <section class="mt-3" id="masiva-previa" aria-labelledby="masiva-previa-titulo" hidden>

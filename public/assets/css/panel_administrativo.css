@@ -71,10 +71,17 @@
 
 /* Bootstrap controla los componentes; se conservan los colores del negocio. */
 .panel-cuerpo { line-height: normal; }
-.panel-boton { min-height: 44px; font-size: 13px; font-weight: 650; white-space: normal; overflow-wrap: anywhere; }
-.panel-boton.btn-primary { --bs-btn-bg: var(--azul); --bs-btn-border-color: var(--azul); --bs-btn-hover-bg: var(--azul-profundo); --bs-btn-hover-border-color: var(--azul-profundo); --bs-btn-active-bg: var(--azul-profundo); --bs-btn-active-border-color: var(--azul-profundo); }
-.panel-boton.btn-outline-primary { --bs-btn-color: var(--azul); --bs-btn-border-color: var(--linea); --bs-btn-hover-bg: var(--azul); --bs-btn-hover-border-color: var(--azul); }
-.panel-boton.btn-danger { --bs-btn-bg: var(--rojo); --bs-btn-border-color: var(--rojo); }
+.panel-boton { --bs-btn-padding-x: 14px; --bs-btn-padding-y: 8px; --bs-btn-font-size: 14px; --bs-btn-font-weight: 700; --bs-btn-line-height: 1.25; --bs-btn-border-radius: 6px; --bs-btn-focus-box-shadow: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; white-space: normal; overflow-wrap: anywhere; transition: color 150ms, background-color 150ms, border-color 150ms; }
+.panel-boton:focus-visible { outline: 3px solid #0c2741; outline-offset: 2px; }
+.panel-boton.btn-primary { --bs-btn-color: #ffffff; --bs-btn-bg: #153657; --bs-btn-border-color: #153657; --bs-btn-hover-color: #ffffff; --bs-btn-hover-bg: #0c2741; --bs-btn-hover-border-color: #0c2741; --bs-btn-active-color: #ffffff; --bs-btn-active-bg: #0c2741; --bs-btn-active-border-color: #0c2741; }
+.panel-boton.btn-outline-primary, .panel-boton.btn-success { --bs-btn-color: #153657; --bs-btn-bg: #ffffff; --bs-btn-border-color: #7b8a99; --bs-btn-hover-color: #153657; --bs-btn-hover-bg: #f3f6f8; --bs-btn-hover-border-color: #153657; --bs-btn-active-color: #153657; --bs-btn-active-bg: #f3f6f8; --bs-btn-active-border-color: #153657; }
+.panel-boton.btn-danger, .panel-boton.btn-outline-danger { --bs-btn-color: #bd1017; --bs-btn-bg: #ffffff; --bs-btn-border-color: #bd1017; --bs-btn-hover-color: #bd1017; --bs-btn-hover-bg: #fff4f4; --bs-btn-hover-border-color: #bd1017; --bs-btn-active-color: #bd1017; --bs-btn-active-bg: #fff4f4; --bs-btn-active-border-color: #bd1017; }
+/* Bootstrap anula el puntero al desactivar; se recupera para mostrar el cursor. */
+.panel-cuerpo .btn:disabled { --bs-btn-disabled-color: #536577; --bs-btn-disabled-bg: #e8edf1; --bs-btn-disabled-border-color: #c5d0da; --bs-btn-disabled-opacity: 1; --bs-btn-active-color: #536577; --bs-btn-active-bg: #e8edf1; --bs-btn-active-border-color: #c5d0da; pointer-events: auto; cursor: not-allowed; }
+@media (prefers-reduced-motion: no-preference) {
+    .panel-boton { transition: color 150ms, background-color 150ms, border-color 150ms, transform 100ms; }
+    .panel-boton:active:not(:disabled) { transform: scale(.98); }
+}
 .panel-tarjeta > .panel-boton { align-self: flex-start; }
 .panel-tabla { --bs-table-color: var(--azul-profundo); --bs-table-border-color: var(--linea); font-size: 14px; }
 .panel-tabla th[scope="row"] { min-width: 10rem; max-width: 20rem; overflow-wrap: anywhere; }
@@ -103,3 +110,21 @@
 .panel-usuarios-tabla .panel-acciones { min-width: 14rem; }
 .panel-usuarios-tabla td:nth-child(2) { min-width: 12rem; }
 .panel-usuarios-tabla td:nth-child(3), .panel-usuarios-tabla td:nth-child(4) { white-space: nowrap; }
+#gestion-masiva .panel-ayuda { color: #536577; font-size: 13px; }
+
+/* Modo edición de producto. */
+.panel-producto-formulario:has([name="accion"][value="editar"]) { border-top: 4px solid #153657; }
+.panel-producto-formulario:has([name="accion"][value="editar"]) > h2 { font-size: 22px; }
+
+/* Acciones de cada fila en una sola línea. */
+.panel-tabla .panel-acciones { gap: 8px; }
+.panel-tabla .panel-acciones > form { flex: none; margin: 0; }
+@media (min-width: 576px) {
+    .panel-tabla .panel-acciones { flex-wrap: nowrap; }
+    .panel-tabla .panel-acciones .panel-boton { flex: none; white-space: nowrap; overflow-wrap: normal; }
+    .panel-productos-tabla td:last-child, .panel-usuarios-tabla td:last-child { max-width: none; }
+}
+/* Con el lateral visible, la tabla de categorías no cabe junto al formulario. */
+@media (min-width: 1200px) and (max-width: 1499.98px) {
+    .panel-categorias > .col-xl-5, .panel-categorias > .col-xl-7 { width: 100%; }
+}
