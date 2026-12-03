@@ -92,6 +92,35 @@
 .portada-vacio > div { flex: 1 1 360px; min-width: 0; }
 .portada-vacio h3 { margin: 0 0 12px; font-size: clamp(22px, 2vw, 28px); line-height: 1.25; overflow-wrap: anywhere; }
 .portada-vacio p { max-width: 65ch; margin: 0; color: var(--gris-texto); line-height: 1.65; }
+.portada-pasos { padding-block: clamp(40px, 5vw, 72px); border-top: 1px solid #d5dde5; background: var(--blanco); }
+.portada-pasos__titulo { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.portada-pasos__descripcion { margin: 14px 0 0; color: var(--gris-texto); font-size: 16px; line-height: 1.65; }
+.portada-pasos__lista { --separacion-pasos: clamp(24px, 3vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--separacion-pasos); max-width: 960px; margin: 32px 0 0; padding: 0; list-style: none; }
+.portada-paso { position: relative; min-width: 0; overflow-wrap: anywhere; }
+/* La línea une cada círculo con el siguiente y pasa por detrás: el círculo tiene fondo opaco. */
+.portada-paso:not(:last-child)::before { position: absolute; top: 22px; left: 23px; width: calc(100% + var(--separacion-pasos)); border-top: 2px dotted #c7d2dc; content: ""; }
+.portada-paso__numero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 16px;
+    border: 2px solid var(--azul);
+    border-radius: 50%;
+    background: var(--blanco);
+    color: var(--azul);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+.portada-paso:last-child .portada-paso__numero { background: var(--azul); color: var(--blanco); }
+.portada-paso__titulo { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.portada-paso__texto { margin: 6px 0 0; color: var(--gris-texto); font-size: 15px; line-height: 1.6; }
+.portada-pasos__notas { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
+.portada-pasos__nota { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #d5dde5; border-radius: 6px; background: #f2f5f8; color: var(--azul-profundo); font-size: 13px; line-height: 1.4; }
+.portada-pasos__nota svg { flex: none; }
 @media (max-width: 1050px) {
     .portada-principal__interior { grid-template-columns: minmax(0, 1fr); }
     .portada-principal h1 { max-width: 22ch; font-size: clamp(34px, 6vw, 54px); }
@@ -104,4 +133,9 @@
     .portada-datos__lista { grid-template-columns: minmax(0, 1fr); }
     .portada-datos__dato, .portada-datos__dato:first-child, .portada-datos__dato:last-child { padding: 16px 0; }
     .portada-datos__dato + .portada-datos__dato { border-top: 1px solid #d5dde5; border-left: 0; }
+    /* Círculos a la misma distancia: alto mínimo de un título y dos líneas de texto; si un paso ocupa más, los tres crecen igual. */
+    .portada-pasos__lista { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+    .portada-paso { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 16px; min-height: calc(18px * 1.3 + 6px + 15px * 1.6 * 2); }
+    .portada-paso:not(:last-child)::before { top: 23px; left: 22px; width: 0; height: calc(100% + var(--separacion-pasos)); border-top: 0; border-left: 2px dotted #c7d2dc; }
+    .portada-paso__numero { margin-bottom: 0; }
 }

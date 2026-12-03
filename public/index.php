@@ -33,6 +33,12 @@ $ejemplos_categorias = [
     'Pinturas y accesorios' => 'Pintura, brochas, rodillos',
 ];
 
+$pasos_proforma = [
+    ['Elige tus productos', 'Agrega los productos que necesitas, con sus cantidades.'],
+    ['Envía tu solicitud', 'Deja tu nombre, WhatsApp y correo.'],
+    ['Te respondemos', 'Te enviamos la proforma con precio y disponibilidad.'],
+];
+
 function escapar_portada(string $valor): string
 {
     return htmlspecialchars($valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -129,6 +135,31 @@ function escapar_portada(string $valor): string
             <?php endif; ?>
         </section>
 
+        <section class="portada-pasos" aria-labelledby="titulo-pasos">
+            <div class="contenedor">
+                <h2 class="portada-pasos__titulo" id="titulo-pasos">¿Cómo funciona?</h2>
+                <p class="portada-pasos__descripcion">Pide tu proforma sin salir de casa, en tres pasos.</p>
+                <ol class="portada-pasos__lista" role="list">
+                    <?php foreach ($pasos_proforma as $indice => [$titulo_paso, $texto_paso]): ?>
+                        <li class="portada-paso">
+                            <span class="portada-paso__numero"><?= $indice + 1 ?></span>
+                            <div>
+                                <h3 class="portada-paso__titulo"><?= escapar_portada($titulo_paso) ?></h3>
+                                <p class="portada-paso__texto"><?= escapar_portada($texto_paso) ?></p>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ol>
+                <ul class="portada-pasos__notas" role="list">
+                    <?php foreach (['Sin crear cuenta', 'Sin pagos en línea', 'Respuesta por WhatsApp'] as $nota_proforma): ?>
+                        <li class="portada-pasos__nota">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                            <span><?= escapar_portada($nota_proforma) ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        </section>
     </main>
 
     <?php require dirname(__DIR__) . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR . 'Vistas' . DIRECTORY_SEPARATOR . 'plantillas' . DIRECTORY_SEPARATOR . 'pie_publico.php'; ?>
