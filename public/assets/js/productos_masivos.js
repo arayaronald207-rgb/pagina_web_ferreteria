@@ -128,7 +128,7 @@
     el('masiva-pausar').addEventListener('click', () => { pausa = true; });
     el('masiva-cancelar').addEventListener('click', () => ejecutar(async () => {
         const detener = trabajo?.estado === 'procesando';
-        if (detener && !window.confirm('¿Detener los lotes pendientes? Los cambios ya guardados se conservarán.')) return;
+        if (detener && !window.confirm('¿Detener la operación? Lo que ya se guardó se queda guardado.')) return;
         trabajo = await api({accion: 'cancelar', trabajo: trabajo.id});
         el('masiva-aceptar').checked = false;
         if (detener) actualizarListado();

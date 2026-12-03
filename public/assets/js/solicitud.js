@@ -225,11 +225,11 @@
             if (!boton) return;
             const id = Number(boton.dataset.quitarSolicitud);
             const producto = productos.find(p => p.id_producto === id);
-            if (!producto || !window.confirm(`¿Eliminar ${producto.nombre} de tu lista?`)) return;
+            if (!producto || !window.confirm(`¿Quitar «${producto.nombre}» de tu lista?`)) return;
             ejecutar(lista => lista.filter(p => p.id_producto !== id), {mensaje: 'Producto eliminado de la lista.'});
         });
         el('solicitud-vaciar').addEventListener('click', () => {
-            if (window.confirm('¿Vaciar tu lista? Se eliminarán todos los productos seleccionados en este navegador.')) {
+            if (window.confirm('¿Vaciar tu lista? Se quitarán todos los productos que agregaste.')) {
                 ejecutar(undefined, {vaciar: true, mensaje: 'Lista vaciada.'});
             }
         });

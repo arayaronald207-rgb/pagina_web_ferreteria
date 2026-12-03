@@ -46,6 +46,7 @@
 .solicitud__confirmar input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--azul); }
 .solicitud__formulario .solicitud-boton { width: 100%; }
 .solicitud__formulario #registro-estado { margin: 12px 0 0; }
+.solicitud__privacidad { margin: 12px 0 0; color: var(--gris-texto); font-size: 14px; line-height: 1.6; }
 @media (max-width: 800px) {
     .solicitud__registro { grid-template-columns: minmax(0, 1fr); }
     .solicitud__producto { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 16px; }

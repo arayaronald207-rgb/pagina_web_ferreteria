@@ -47,7 +47,7 @@ try {
             preparar_borrador_solicitud(obtener_conexion(), $borrador, json_decode($texto, true, 8, JSON_THROW_ON_ERROR));
         } elseif ($accion === 'enviar') {
             if (($_POST['confirmacion'] ?? null) !== '1') {
-                throw new InvalidArgumentException('Confirma que revisaste los productos y tus datos de contacto.');
+                throw new InvalidArgumentException('Marca la casilla para confirmar que revisaste tu solicitud y autorizas el uso de tus datos.');
             }
             // Los IDs y las cantidades provienen del borrador validado, nunca de este POST.
             if ($borrador['id_solicitud'] === null) {
@@ -116,6 +116,7 @@ catch (Throwable $error) { $error_categorias_navegacion = true; }
             <h1 id="titulo-confirmacion">Solicitud n.º <?= (int) $borrador['id_solicitud'] ?> registrada</h1>
             <p>La ferretería responderá por WhatsApp después de revisar los productos. Tu solicitud se encuentra en estado Pendiente.</p>
             <p>El equipo preparará la proforma oficial en su sistema comercial y te la enviará manualmente.</p>
+            <p>Te respondemos por WhatsApp en horario de atención: lunes a viernes de 7:00 a. m. a 5:00 p. m. y sábados hasta mediodía.</p>
             <p id="solicitud-limpieza" role="status">Actualizando tu lista…</p>
             <noscript><p>La solicitud está registrada. Activa JavaScript para actualizar la lista guardada en tu navegador.</p></noscript>
             <a class="solicitud-boton" href="catalogo.php">Volver al catálogo</a>
@@ -162,10 +163,11 @@ catch (Throwable $error) { $error_categorias_navegacion = true; }
                 <input class="form-control" id="cliente_correo" name="cliente_correo" type="email" autocomplete="email" required maxlength="150" value="<?= escapar_catalogo($cliente['cliente_correo']) ?>">
                 <label for="observaciones">Observaciones <span class="solicitud__ayuda">(opcional)</span></label>
                 <textarea class="form-control" id="observaciones" name="observaciones" rows="4" maxlength="2000" placeholder="Puedes indicar detalles que debamos considerar."><?= escapar_catalogo($cliente['observaciones']) ?></textarea>
-                <label class="solicitud__confirmar"><input type="checkbox" name="confirmacion" value="1" required> <span>Revisé los productos, las cantidades y mis datos de contacto.</span></label>
+                <label class="solicitud__confirmar"><input type="checkbox" name="confirmacion" value="1" required> <span>Revisé mi solicitud y autorizo a Ferretería El Cruce a usar mis datos para preparar y enviarme la proforma.</span></label>
                 <p class="solicitud__ayuda">Al confirmar se registrará la solicitud para que el equipo la revise. La proforma oficial se preparará posteriormente y se enviará manualmente por WhatsApp.</p>
                 <button class="solicitud-boton" type="submit" id="registro-enviar" <?= $puede_enviar ? '' : 'disabled' ?>>Confirmar y enviar solicitud</button>
                 <p class="solicitud__ayuda" id="registro-estado" role="status"></p>
+                <p class="solicitud__privacidad">Tus datos (nombre, WhatsApp, correo y observaciones) se guardan en la base de datos de Ferretería El Cruce, en Mollejones de Platanares, Pérez Zeledón, y solo se usan para preparar tu proforma en nuestro sistema y enviártela. No los vendemos ni se los damos a otras personas o empresas. Todos los campos, salvo las observaciones, son necesarios para poder responderte. Puedes pedir ver, corregir o borrar tus datos escribiéndonos por WhatsApp al 7098-8980.</p>
             </form>
         </div>
         <?php else: ?>

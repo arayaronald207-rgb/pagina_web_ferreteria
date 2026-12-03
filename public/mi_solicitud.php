@@ -40,7 +40,7 @@ catch (Throwable $error) { $error_categorias_navegacion = true; error_log('No se
             <p class="solicitud__etiqueta">PREPARA TU CONSULTA</p>
             <h1>Mi solicitud</h1>
             <p>Reúne los productos y las cantidades que necesitas para solicitar una proforma a nuestro equipo.</p>
-            <p class="solicitud__ayuda">Tu lista se guarda en este navegador, sin iniciar sesión. Admite hasta 100 productos distintos y de 1 a 999 unidades por producto.</p>
+            <p class="solicitud__ayuda">Tu lista queda guardada en este celular o computadora. No necesitas crear una cuenta.</p>
         </header>
         <noscript><p class="alert alert-warning">Activa JavaScript para revisar tu lista. Las consultas individuales por WhatsApp siguen disponibles en el catálogo.</p></noscript>
         <section id="mi-solicitud" aria-label="Lista de productos">

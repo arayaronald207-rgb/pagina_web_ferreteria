@@ -27,7 +27,7 @@ require __DIR__ . '/../app/Vistas/plantillas/cabecera_administrativa.php';
     <p class="alert alert-danger panel-aviso panel-aviso--error" role="alert">No fue posible cargar los indicadores. Actualiza la página más tarde.</p>
 <?php endif; ?>
 <section class="row row-cols-1 row-cols-md-3 g-3 panel-indicadores" aria-label="Indicadores del negocio">
-    <div class="col"><article class="card panel-indicador h-100"><p>Productos</p><strong><?= $indicadores === null ? '—' : escapar_panel($indicadores['productos']) ?></strong><a href="productos.php">Gestionar productos →</a></article></div>
+    <div class="col"><article class="card panel-indicador h-100"><p>Productos registrados</p><strong><?= $indicadores === null ? '—' : escapar_panel($indicadores['productos']) ?></strong><a href="productos.php">Gestionar productos →</a></article></div>
     <div class="col"><article class="card panel-indicador h-100"><p>Categorías</p><strong><?= $indicadores === null ? '—' : escapar_panel($indicadores['categorias']) ?></strong><a href="categorias.php">Gestionar categorías →</a></article></div>
     <div class="col"><article class="card panel-indicador h-100 panel-indicador--atencion"><p>Solicitudes pendientes</p><strong><?= $indicadores === null ? '—' : escapar_panel($indicadores['pendientes']) ?></strong><a href="solicitudes.php?estado=Pendiente">Revisar solicitudes pendientes →</a></article></div>
 </section>
