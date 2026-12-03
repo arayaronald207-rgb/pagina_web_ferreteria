@@ -364,26 +364,70 @@ a {
     border-radius: 3px;
 }
 
-/* Ocupa la misma altura que el mapa para que el pie no cambie al cargarlo. */
+/* Ocupa la misma altura que el mapa para que el pie no cambie al cargarlo.
+   Calles y cuadrícula son solo degradados: no se pide ninguna imagen. */
 .mapa-ubicacion__recuadro {
+    --calle: #1e4468;
     display: flex;
     height: clamp(280px, 25vw, 360px);
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
-    gap: 10px;
+    align-items: center;
+    gap: 4px;
     padding: clamp(20px, 3vw, 32px);
+    border-radius: 3px;
+    background:
+        linear-gradient(8deg, transparent calc(64% - 7px), var(--calle) calc(64% - 6px) calc(64% + 6px), transparent calc(64% + 7px)),
+        linear-gradient(104deg, transparent calc(47% - 7px), var(--calle) calc(47% - 6px) calc(47% + 6px), transparent calc(47% + 7px)),
+        linear-gradient(118deg, transparent calc(18% - 4px), var(--calle) calc(18% - 3px) calc(18% + 3px), transparent calc(18% + 4px)),
+        linear-gradient(78deg, transparent calc(82% - 4px), var(--calle) calc(82% - 3px) calc(82% + 3px), transparent calc(82% + 4px)),
+        linear-gradient(174deg, transparent calc(84% - 4px), var(--calle) calc(84% - 3px) calc(84% + 3px), transparent calc(84% + 4px)),
+        linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 28px 28px,
+        #102d4b;
+    text-align: center;
+}
+
+.mapa-ubicacion__punto {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: #bd1017;
+    color: var(--blanco);
+    box-shadow: 0 0 0 2px var(--blanco);
+}
+
+.mapa-ubicacion__lugar,
+.mapa-ubicacion__zona {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.mapa-ubicacion__lugar {
+    color: var(--blanco);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mapa-ubicacion__zona {
+    color: #d5dee7;
+    font-size: 13px;
 }
 
 .mapa-ubicacion__boton {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-    margin-top: 6px;
+    margin-top: 12px;
     padding: 10px 15px;
     border: 1px solid #ffffff70;
     border-radius: 3px;
-    background: transparent;
+    background: #102d4b;
     color: var(--blanco);
     font: inherit;
     font-size: 14px;
@@ -396,7 +440,7 @@ a {
 }
 
 .mapa-ubicacion__boton:hover {
-    background: #ffffff14;
+    background: var(--azul);
 }
 
 :focus-visible {

@@ -32,7 +32,9 @@ $mapa_titulo = 'Ubicación de Ferretería El Cruce en Mollejones de Platanares, 
         </section>
         <div class="mapa-ubicacion">
             <div class="mapa-ubicacion__recuadro">
-                <span class="pie-pagina__etiqueta">Ubicación</span>
+                <span class="mapa-ubicacion__punto"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/></svg></span>
+                <p class="mapa-ubicacion__lugar">Contiguo al Supermercado El Cruce</p>
+                <p class="mapa-ubicacion__zona">Mollejones de Platanares</p>
                 <button class="mapa-ubicacion__boton" type="button"
                     data-mapa-src="<?= htmlspecialchars($mapa_src, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
                     data-mapa-titulo="<?= htmlspecialchars($mapa_titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"

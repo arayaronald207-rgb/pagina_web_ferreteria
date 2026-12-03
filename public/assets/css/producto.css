@@ -1,7 +1,11 @@
 .detalle { padding-block: 28px var(--separacion-secciones); color: var(--azul-profundo); }
 .detalle__volver { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
-.detalle__galeria { padding: clamp(12px, 2vw, 28px); background: var(--blanco); border: 1px solid var(--linea); border-radius: 5px; }
-.detalle__imagen { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.detalle__galeria { --relleno-marco: clamp(12px, 2vw, 28px); padding: var(--relleno-marco); background: var(--blanco); border: 1px solid var(--linea); border-radius: 5px; }
+.detalle__imagen { display: block; width: 100%; height: auto; max-height: 320px; aspect-ratio: 4 / 3; object-fit: contain; }
+/* El marco (foto, relleno y borde) no pasa de 460 px; las miniaturas van debajo. */
+@media (min-width: 992px) {
+    .detalle__imagen { max-height: calc(460px - 2px - var(--relleno-marco) * 2); }
+}
 /* Sin foto: el ícono no se agranda y el texto queda debajo, a tamaño fijo. */
 .detalle__galeria--vacia { position: relative; background: #f6f8fa; }
 .detalle__galeria--vacia .detalle__imagen { object-fit: scale-down; }

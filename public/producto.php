@@ -76,7 +76,7 @@ $titulo = $producto['nombre'] ?? ($error_detalle ? 'Producto no disponible' : 'P
         <?php else: ?>
             <article aria-labelledby="titulo-producto">
                 <div class="row g-4 g-lg-5 align-items-start">
-                    <div class="col-12 col-lg-6">
+                    <div class="col-12 col-lg-5">
                         <?php $sin_foto = $galeria[0] === 'assets/images/producto_sin_imagen.svg'; ?>
                         <div class="detalle__galeria<?= $sin_foto ? ' detalle__galeria--vacia' : '' ?>" aria-label="Fotografías del producto">
                             <img class="detalle__imagen" id="imagen-principal" src="<?= escapar_catalogo($galeria[0]) ?>" alt="<?= $sin_foto ? '' : escapar_catalogo($producto['nombre']) . ' — fotografía 1' ?>" width="640" height="480">
@@ -93,7 +93,7 @@ $titulo = $producto['nombre'] ?? ($error_detalle ? 'Producto no disponible' : 'P
                             <?php endif; ?>
                         </div>
                     </div>
-                    <div class="col-12 col-lg-6 detalle__informacion">
+                    <div class="col-12 col-lg-7 detalle__informacion">
                         <p class="detalle__categoria"><a href="<?= escapar_catalogo(url_catalogo(array_merge($filtros, ['categoria' => $producto['categoria_nombre']]))) ?>"><?= escapar_catalogo($producto['categoria_nombre']) ?></a></p>
                         <h1 id="titulo-producto"><?= escapar_catalogo($producto['nombre']) ?></h1>
                         <p class="detalle__codigo">Código: <strong><?= escapar_catalogo($producto['codigo']) ?></strong></p>
