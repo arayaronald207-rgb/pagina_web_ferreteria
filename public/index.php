@@ -60,22 +60,38 @@ function escapar_portada(string $valor): string
         <section class="portada-principal" id="inicio" aria-labelledby="titulo-principal">
             <div class="portada-principal__interior contenedor">
                 <div class="portada-principal__contenido">
-                    <p class="portada-etiqueta">Tu ferretería en Mollejones</p>
-                    <h1 id="titulo-principal">Todo lo que necesitas para tu próximo <span>proyecto.</span></h1>
-                    <p class="portada-principal__descripcion">Explora nuestras herramientas, materiales y soluciones para construcción, reparación y mantenimiento.</p>
+                    <h1 id="titulo-principal">Materiales y herramientas en Mollejones de Platanares</h1>
+                    <p class="portada-principal__descripcion">Revisa el catálogo, arma tu lista y envíanos una solicitud de proforma. La preparamos y te la hacemos llegar.</p>
                     <div class="portada-acciones">
-                        <a class="boton boton--principal" href="catalogo.php">Explorar productos <span aria-hidden="true">→</span></a>
+                        <a class="boton boton--principal" href="catalogo.php">Ver catálogo <span aria-hidden="true">→</span></a>
+                        <a class="boton portada-boton-contorno" href="mi_solicitud.php">Mi solicitud</a>
                     </div>
-                    <a class="portada-cotizacion" href="mi_solicitud.php">Solicitud de proforma <span>Mi solicitud</span></a>
                 </div>
                 <figure class="portada-local">
                     <img src="assets/images/portada_ferre.jpeg"
                          alt="Interior de Ferretería El Cruce con exhibición de herramientas y materiales"
                          width="1280" height="591"
                          loading="eager" fetchpriority="high" decoding="async">
-                    <figcaption><span>Conoce nuestra ferretería</span><a href="#contacto">Mollejones, Pérez Zeledón <span aria-hidden="true">↗</span></a></figcaption>
+                    <figcaption><a href="#contacto">Nuestro local en Mollejones · Lunes a viernes de 7:00 a. m. a 5:00 p. m. · Sábados hasta mediodía</a></figcaption>
                 </figure>
             </div>
+        </section>
+
+        <section class="portada-datos" aria-label="Datos de la ferretería">
+            <ul class="portada-datos__lista contenedor">
+                <li class="portada-datos__dato">
+                    <strong class="portada-datos__titulo">Negocio familiar</strong>
+                    <span class="portada-datos__texto">Más de 20 años en Mollejones</span>
+                </li>
+                <li class="portada-datos__dato">
+                    <strong class="portada-datos__titulo">Entregas a domicilio</strong>
+                    <span class="portada-datos__texto">Material pesado en Pérez Zeledón</span>
+                </li>
+                <li class="portada-datos__dato">
+                    <strong class="portada-datos__titulo">Atención por WhatsApp</strong>
+                    <span class="portada-datos__texto">Mensajes y llamadas al 7098-8980</span>
+                </li>
+            </ul>
         </section>
 
         <section class="portada-categorias contenedor" aria-labelledby="titulo-categorias" id="categorias-destacadas">
