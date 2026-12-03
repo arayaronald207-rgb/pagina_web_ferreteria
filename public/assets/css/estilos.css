@@ -532,6 +532,11 @@ a {
 .solicitud-boton--agregado, .solicitud-boton--agregado:hover { background: #216344; border-color: #216344; color: var(--blanco); }
 .solicitud-boton--agregado .solicitud-icono-carrito { display: none; }
 .solicitud-boton--agregado .solicitud-icono-listo { display: block; }
+/* Al enviar, el botón sigue legible aunque esté deshabilitado. */
+.solicitud-boton--enviando:disabled { opacity: .85; }
+.solicitud-pulso { animation: solicitud-pulso 200ms ease-out; }
+@keyframes solicitud-pulso { 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .solicitud-pulso { animation: none; } }
 .solicitud-notificacion { position: fixed; z-index: 60; right: 16px; bottom: 16px; width: max-content; max-width: min(440px, calc(100% - 32px)); margin: 0; padding: 16px 20px; border: 1px solid var(--linea); border-left: 4px solid var(--azul); border-radius: 5px; background: var(--blanco); box-shadow: var(--sombra-flotante); color: var(--azul-profundo); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
 .solicitud-notificacion--error { border-left-color: var(--rojo); }
 .boton-menu { display: none; }

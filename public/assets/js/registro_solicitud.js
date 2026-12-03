@@ -7,7 +7,13 @@
     const boton = document.getElementById('registro-enviar');
     const error = document.getElementById('registro-error');
     const estado = document.getElementById('registro-estado');
-    let enviando = false;
+    let enviando = false, registrada = false;
+    const textoBoton = boton.textContent;
+    const ocuparBoton = ocupado => {
+        boton.disabled = ocupado;
+        boton.textContent = ocupado ? 'Enviando…' : textoBoton;
+        boton.classList.toggle('solicitud-boton--enviando', ocupado);
+    };
     const validar = () => {
         nombre.setCustomValidity(/\p{L}.*\s+\p{L}/u.test(nombre.value.trim()) ? '' : 'Escribe tu nombre y apellidos.');
         // PHP admite espacios ASCII alrededor; otros separadores Unicode se rechazan.
@@ -23,9 +29,9 @@
     formulario.addEventListener('submit', async evento => {
         evento.preventDefault();
         validar();
-        if (enviando || !formulario.reportValidity()) return;
+        if (enviando || registrada || !formulario.reportValidity()) return;
         enviando = true;
-        boton.disabled = true;
+        ocuparBoton(true);
         error.hidden = true;
         estado.textContent = 'Registrando la solicitud. Espera la confirmación antes de volver a enviarla.';
         const controller = new AbortController();
@@ -40,6 +46,8 @@
             if (respuesta.ok && pagina.getElementById('solicitud-confirmada')
                 && destino.origin === location.origin && destino.pathname === new URL(formulario.action).pathname) {
                 // El GET de confirmación es repetible y no vuelve a registrar la solicitud.
+                // El botón queda en «Enviando…» hasta cambiar de página.
+                registrada = true;
                 enviando = false;
                 location.assign(destino.href);
                 return;
@@ -51,8 +59,10 @@
         } finally {
             clearTimeout(timer);
             enviando = false;
-            boton.disabled = false;
-            estado.textContent = '';
+            if (!registrada) {
+                ocuparBoton(false);
+                estado.textContent = '';
+            }
         }
         error.hidden = false;
         error.focus();
@@ -61,8 +71,8 @@
         if (enviando) { evento.preventDefault(); evento.returnValue = ''; }
     });
     window.addEventListener('pageshow', evento => {
-        if (evento.persisted && enviando) {
-            enviando = false; boton.disabled = false;
+        if (evento.persisted && (enviando || registrada)) {
+            enviando = false; registrada = false; ocuparBoton(false);
             estado.textContent = '';
         }
     });

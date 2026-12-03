@@ -14,6 +14,16 @@
         confirmaciones.set(boton, setTimeout(() => boton.classList.remove('solicitud-boton--agregado'), 2200));
     };
 
+    const pulsar = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.querySelectorAll('[data-solicitud-contador], [data-solicitud-insignia]').forEach(contador => {
+            // Un contador que no se muestra nunca terminaría la animación.
+            if (!contador.getClientRects().length) return;
+            contador.addEventListener('animationend', () => contador.classList.remove('solicitud-pulso'), {once: true});
+            contador.classList.add('solicitud-pulso');
+        });
+    };
+
     const avisar = (texto, error = false) => {
         const aviso = el('solicitud-notificacion');
         clearTimeout(avisoTimer);
@@ -151,6 +161,7 @@
     const ejecutar = (transformar = lista => lista, opciones = {}) => {
         if (opciones.mensaje) cambiosPendientes++;
         cola = cola.then(async () => {
+            let agregado = false;
             avisar('');
             ocupado = true; controles();
             if (vista) el('solicitud-error').hidden = true;
@@ -161,7 +172,8 @@
                 productos = resultado.productos;
                 verificada = true;
                 const noAgregado = opciones.agregado && resultado.retirados.includes(opciones.agregado);
-                if (opciones.boton && !noAgregado) confirmarAgregado(opciones.boton);
+                agregado = Boolean(opciones.boton) && !noAgregado;
+                if (agregado) confirmarAgregado(opciones.boton);
                 let mensaje = noAgregado ? 'Este producto ya no está disponible públicamente y no se agregó.' : opciones.mensaje || '';
                 if (resultado.retirados.length) mensaje += `${mensaje ? ' ' : ''}Se retiraron ${resultado.retirados.length} productos que ya no están disponibles públicamente.`;
                 if (mensaje) avisar(mensaje, Boolean(noAgregado));
@@ -178,6 +190,7 @@
             } finally {
                 if (opciones.mensaje) cambiosPendientes--;
                 ocupado = false; pintar();
+                if (agregado) pulsar();
             }
         });
         return cola;
@@ -225,7 +238,7 @@
             if (!boton) return;
             const id = Number(boton.dataset.quitarSolicitud);
             const producto = productos.find(p => p.id_producto === id);
-            if (!producto || !window.confirm(`¿Quitar «${producto.nombre}» de tu lista?`)) return;
+            if (!producto || !window.confirm(`¿Eliminar «${producto.nombre}» de tu lista?`)) return;
             ejecutar(lista => lista.filter(p => p.id_producto !== id), {mensaje: 'Producto eliminado de la lista.'});
         });
         el('solicitud-vaciar').addEventListener('click', () => {

@@ -110,26 +110,28 @@
     display: flex;
     min-width: 0;
     flex-direction: column;
-    overflow: hidden;
     border: 1px solid var(--linea);
     border-radius: var(--radio-control);
-    background: var(--blanco);
+    /* La línea roja es un fondo: respeta las esquinas sin recortar la tarjeta. */
+    background: var(--blanco) linear-gradient(var(--rojo-texto), var(--rojo-texto)) left bottom / 0 3px no-repeat;
+    transition: transform var(--duracion-interaccion) ease-out, border-color var(--duracion-interaccion) ease-out, background-size var(--duracion-interaccion) ease-out;
 }
 
-.producto:hover {
-    border-color: var(--azul);
-}
-
+/* El marco mide lo mismo con foto y sin foto. */
 .producto__imagen {
     display: grid;
     width: 100%;
+    flex: none;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     aspect-ratio: 4 / 3;
     place-items: center;
     overflow: hidden;
-    background: #f1f4f6;
+    border-bottom: 1px solid var(--linea);
+    border-radius: calc(var(--radio-control) - 1px) calc(var(--radio-control) - 1px) 0 0;
+    background: var(--blanco);
 }
 
-/* La tarjeta recorta lo que sobresale: el foco de la foto se dibuja por dentro. */
+/* El foco de la foto se dibuja por dentro de su marco. */
 .producto__imagen:focus-visible {
     outline-offset: -3px;
 }
@@ -140,15 +142,24 @@
     height: 100%;
     padding: 14px;
     object-fit: contain;
+    transition: transform 220ms ease-out;
 }
 
 .producto__imagen--vacia {
-    border-bottom: 1px solid var(--linea);
-    background: #e8edf1;
+    background: #f6f8fa;
 }
 
-.producto__imagen--vacia img {
-    padding: 0;
+.producto__sin-foto {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--gris-texto);
+    font-size: 12px;
+}
+
+.producto__sin-foto-icono {
+    color: #b8c4cf;
 }
 
 .producto__contenido {
@@ -179,7 +190,7 @@
 .producto__contenido h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .producto__codigo { margin: 6px 0 0; color: var(--gris-texto); font-size: 13px; overflow-wrap: anywhere; }
 .producto__acciones { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: auto; padding-top: 12px; }
-.producto__detalles { display: inline-flex; flex: 1 0 100%; align-items: center; min-height: 44px; color: var(--azul); font-weight: 700; font-size: 14px; }
+.producto__detalles { display: inline-flex; flex: 1 0 100%; align-items: center; gap: 6px; min-height: 44px; color: var(--azul); font-weight: 700; font-size: 14px; }
 /* Las dos acciones comparten ancho; si no caben en la tarjeta, se apilan. */
 .producto__acciones .solicitud-boton--icono,
 .producto__acciones .producto__consulta { flex: 1 1 112px; min-height: var(--alto-control); padding: 8px 6px; white-space: nowrap; }
@@ -223,6 +234,38 @@
     border-color: var(--azul);
     background: var(--fondo);
     color: var(--azul-profundo);
+}
+
+.producto__flecha,
+.producto__acciones .solicitud-boton--icono,
+.producto__acciones .producto__consulta {
+    transition: transform var(--duracion-interaccion) ease-out;
+}
+
+.producto__acciones .solicitud-boton--icono:active:not(:disabled),
+.producto__acciones .producto__consulta:active {
+    transform: scale(.98);
+}
+
+@media (hover: hover) {
+    .producto:hover { border-color: var(--azul); background-size: 100% 3px; transform: translateY(-2px); }
+    .producto:hover .producto__imagen img { transform: scale(1.04); }
+    .producto:hover .producto__flecha { transform: translateX(3px); }
+    /* Cubre los 2 px que deja libres la tarjeta al subir, para que no parpadee en el borde inferior. */
+    .producto:hover::after { position: absolute; top: 100%; right: 0; left: 0; height: 4px; content: ""; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .producto,
+    .producto__imagen img,
+    .producto__flecha,
+    .producto__acciones .solicitud-boton--icono,
+    .producto__acciones .producto__consulta { transition: none; }
+    .producto:hover,
+    .producto:hover .producto__imagen img,
+    .producto:hover .producto__flecha,
+    .producto__acciones .solicitud-boton--icono:active:not(:disabled),
+    .producto__acciones .producto__consulta:active { transform: none; }
 }
 
 @media (max-width: 800px) {

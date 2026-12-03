@@ -234,7 +234,7 @@ def run(browser, base):
 
     page.goto(base + 'index.php')
     page.locator('.categoria-destacada').last.scroll_into_view_if_needed()
-    page.wait_for_function('window.animacionesPortada > 0')
+    check(page.evaluate('window.animacionesPortada') == 0, 'La portada no debe animar al bajar')  # La aparición al bajar se quitó a propósito: el movimiento del rediseño es solo de retroalimentación.
     page.evaluate('window.scrollTo({top: 0, behavior: "instant"})')
     page.locator('.salto-contenido').focus()
     check(page.locator('.salto-contenido').evaluate('''e => {

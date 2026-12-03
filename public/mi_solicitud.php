@@ -37,7 +37,6 @@ catch (Throwable $error) { $error_categorias_navegacion = true; error_log('No se
     <?php require __DIR__ . '/../app/Vistas/plantillas/cabecera_publica.php'; ?>
     <main class="solicitud contenedor" id="contenido">
         <header class="solicitud__titulo">
-            <p class="solicitud__etiqueta">PREPARA TU CONSULTA</p>
             <h1>Mi solicitud</h1>
             <p>Reúne los productos y las cantidades que necesitas para solicitar una proforma a nuestro equipo.</p>
             <p class="solicitud__ayuda">Tu lista queda guardada en este celular o computadora. No necesitas crear una cuenta.</p>

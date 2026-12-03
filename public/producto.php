@@ -77,8 +77,10 @@ $titulo = $producto['nombre'] ?? ($error_detalle ? 'Producto no disponible' : 'P
             <article aria-labelledby="titulo-producto">
                 <div class="row g-4 g-lg-5 align-items-start">
                     <div class="col-12 col-lg-6">
-                        <div class="detalle__galeria" aria-label="Fotografías del producto">
-                            <img class="detalle__imagen" id="imagen-principal" src="<?= escapar_catalogo($galeria[0]) ?>" alt="<?= $galeria[0] === 'assets/images/producto_sin_imagen.svg' ? '' : escapar_catalogo($producto['nombre']) . ' — fotografía 1' ?>" width="640" height="480">
+                        <?php $sin_foto = $galeria[0] === 'assets/images/producto_sin_imagen.svg'; ?>
+                        <div class="detalle__galeria<?= $sin_foto ? ' detalle__galeria--vacia' : '' ?>" aria-label="Fotografías del producto">
+                            <img class="detalle__imagen" id="imagen-principal" src="<?= escapar_catalogo($galeria[0]) ?>" alt="<?= $sin_foto ? '' : escapar_catalogo($producto['nombre']) . ' — fotografía 1' ?>" width="640" height="480">
+                            <?php if ($sin_foto): ?><p class="detalle__sin-foto">Sin fotografía</p><?php endif; ?>
                             <?php if (count($galeria) > 1): ?>
                                 <div class="detalle__miniaturas" aria-label="Seleccionar fotografía">
                                     <?php foreach ($galeria as $indice => $url): ?>
@@ -98,8 +100,8 @@ $titulo = $producto['nombre'] ?? ($error_detalle ? 'Producto no disponible' : 'P
                         <p>Consulta con nuestro equipo sobre este producto.</p>
                         <div class="detalle__acciones">
                             <button class="solicitud-boton solicitud-boton--agregar" type="button" data-agregar-solicitud="<?= (int) $producto['id_producto'] ?>" title="Agregar a mi solicitud" disabled>
-                                <svg class="solicitud-icono-carrito" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8 7a.5.5 0 0 1 .5.5V9H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V10H6a.5.5 0 0 1 0-1h1.5V7.5A.5.5 0 0 1 8 7"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/></svg>
-                                <svg class="solicitud-icono-listo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/></svg>
+                                <svg class="solicitud-icono-carrito" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg>
+                                <svg class="solicitud-icono-listo" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
                                 <span>Agregar a mi solicitud</span>
                             </button>
                             <a class="btn detalle__whatsapp" href="<?= escapar_catalogo(whatsapp_producto($producto)) ?>" target="_blank" rel="noopener noreferrer">

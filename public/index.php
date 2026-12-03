@@ -49,7 +49,6 @@ function escapar_portada(string $valor): string
     <link rel="stylesheet" href="assets/css/estilos.css">
     <link rel="stylesheet" href="assets/css/portada.css">
     <script src="assets/js/navegacion.js" defer></script>
-    <script src="assets/js/portada.js" defer></script>
 </head>
 <body class="sitio-publico">
     <a class="salto-contenido" href="#contenido">Saltar al contenido</a>

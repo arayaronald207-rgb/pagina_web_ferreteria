@@ -112,7 +112,6 @@ catch (Throwable $error) { $error_categorias_navegacion = true; }
     <main class="solicitud contenedor" id="contenido" data-registro-solicitud>
     <?php if ($confirmada): ?>
         <section class="solicitud__vacia" aria-labelledby="titulo-confirmacion">
-            <p class="solicitud__etiqueta">REGISTRO COMPLETADO</p>
             <h1 id="titulo-confirmacion">Solicitud n.º <?= (int) $borrador['id_solicitud'] ?> registrada</h1>
             <p>La ferretería responderá por WhatsApp después de revisar los productos. Tu solicitud se encuentra en estado Pendiente.</p>
             <p>El equipo preparará la proforma oficial en su sistema comercial y te la enviará manualmente.</p>
@@ -125,7 +124,6 @@ catch (Throwable $error) { $error_categorias_navegacion = true; }
         <script type="application/json" id="solicitud-confirmada"><?= json_encode(['id' => (int) $borrador['id_solicitud'], 'productos' => $borrador['lista']], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?></script>
     <?php else: ?>
         <header class="solicitud__titulo">
-            <p class="solicitud__etiqueta">SOLICITUD DE PROFORMA</p>
             <h1>Revisa y confirma tu solicitud</h1>
             <p>Completa tus datos de contacto. La ferretería revisará los productos y te responderá por WhatsApp.</p>
         </header>

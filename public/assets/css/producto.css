@@ -2,6 +2,10 @@
 .detalle__volver { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .detalle__galeria { padding: clamp(12px, 2vw, 28px); background: var(--blanco); border: 1px solid var(--linea); border-radius: 5px; }
 .detalle__imagen { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+/* Sin foto: el ícono no se agranda y el texto queda debajo, a tamaño fijo. */
+.detalle__galeria--vacia { position: relative; background: #f6f8fa; }
+.detalle__galeria--vacia .detalle__imagen { object-fit: scale-down; }
+.detalle__sin-foto { position: absolute; top: calc(50% + 40px); right: 0; left: 0; margin: 0; color: var(--gris-texto); font-size: 12px; text-align: center; }
 .detalle__miniaturas { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 20px; border-top: 1px solid var(--linea); }
 .detalle__miniatura { display: block; border: 2px solid var(--linea); border-radius: 4px; padding: 4px; }
 .detalle__miniatura[aria-current], .detalle__miniatura:hover { border-color: var(--rojo); }
