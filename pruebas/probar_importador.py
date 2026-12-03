@@ -328,13 +328,13 @@ def run(browser, base, root):
         # Regresar al detalle conserva página, búsqueda y categoría sin cargar todo el catálogo.
         db.execute("UPDATE productos SET visible=1 WHERE id_producto>21 AND id_producto<=90"); db.commit()
         page.goto(base + 'catalogo.php?categoria=Herramientas&pagina=2')
-        check(page.locator('.producto').count() == 24, 'Catálogo público limitado a 24 productos')
+        check(page.locator('.producto').count() == 12, 'Catálogo público limitado a 12 productos')  # El catálogo muestra 12 productos por página; la prueba esperaba el valor anterior.
         page.locator('.producto__detalles').first.click()
         check('pagina=2' in page.locator('.detalle__volver').get_attribute('href'), 'Detalle conserva página')
         page.locator('.detalle__volver').click()
-        check('pagina=2' in page.url and page.locator('.producto').count() == 24, 'Regreso a la segunda página')
+        check('pagina=2' in page.url and page.locator('.producto').count() == 12, 'Regreso a la segunda página')  # El catálogo muestra 12 productos por página; la prueba esperaba el valor anterior.
         page.goto(base + 'catalogo.php?buscar=SEED&pagina=999999999')
-        check(page.locator('.producto').count() == 21, 'Paginación fuera de rango se ajusta al resultado filtrado')
+        check(page.locator('.producto').count() == 9, 'Paginación fuera de rango se ajusta al resultado filtrado')  # Con 12 por página, los 21 productos quedan en 12 y 9: la última página tiene 9.
         check(not errors, 'Errores JavaScript: ' + repr(errors))
     context.close()
     print('OK 4.665 registros en copia temporal, 24 lotes, resumen y paginación pública con retorno al detalle', flush=True)

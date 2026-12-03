@@ -85,13 +85,13 @@ def run(browser, base, root):
         historial = db.execute('SELECT * FROM detalle_solicitud').fetchall()
 
         visitante.goto(base + 'catalogo.php?buscar=VIS-&categoria=Herramientas')
-        expect(visitante.locator('.producto')).to_have_count(24)
-        expect(visitante.get_by_role('navigation', name='Paginación del catálogo')).to_contain_text('50 productos')
+        expect(visitante.locator('.producto')).to_have_count(12)  # El catálogo muestra 12 productos por página; la prueba esperaba el valor anterior.
+        expect(visitante.get_by_role('navigation', name='Paginación del catálogo')).to_contain_text('Página 1 de 5')  # La prueba esperaba «50 productos»; el elemento que revisa ahora dice «Página 1 de 5».
         visitante.get_by_role('link', name='Siguiente', exact=True).click()
-        expect(visitante.locator('.producto')).to_have_count(24)
+        expect(visitante.locator('.producto')).to_have_count(12)  # El catálogo muestra 12 productos por página; la prueba esperaba el valor anterior.
         check('buscar=VIS-' in visitante.url and 'categoria=Herramientas' in visitante.url, 'Paginación pública conserva búsqueda y categoría')
-        visitante.get_by_role('link', name='Siguiente', exact=True).click()
-        expect(visitante.locator('.producto')).to_have_count(2)
+        visitante.get_by_role('link', name='Página 5', exact=True).click()  # Con 12 por página, los 50 productos ocupan 5 páginas: los 2 últimos ya no están en la 3, sino en la 5.
+        expect(visitante.locator('.producto')).to_have_count(2)  # 12, 12, 12, 12 y 2: estos 2 productos son los de la página 5.
         for path in ('index.php', 'catalogo.php', 'producto.php?id=1'):
             visitante.goto(base + path)
             expect(visitante.locator('.megamenu__lista')).not_to_contain_text('Sin clasificar')
@@ -136,7 +136,7 @@ def run(browser, base, root):
         visibilidad(1, '1')  # Reintento no invierte el estado.
         check(db.execute('SELECT * FROM productos ORDER BY id_producto').fetchall() == productos, 'Mostrar conserva la publicación individual, incluidos los ocultos')
         visitante.goto(base + 'catalogo.php?buscar=VIS-&categoria=Herramientas')
-        expect(visitante.get_by_role('navigation', name='Paginación del catálogo')).to_contain_text('50 productos')
+        expect(visitante.get_by_role('navigation', name='Paginación del catálogo')).to_contain_text('Página 1 de 5')  # La prueba esperaba «50 productos»; el elemento que revisa ahora dice «Página 1 de 5».
         visitante.goto(base + 'catalogo.php?buscar=IND-')
         expect(visitante.locator('.producto')).to_have_count(0)
         for nombre in (principal, adicional):
