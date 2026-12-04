@@ -50,7 +50,9 @@ El sistema usa `pdo_mysql`, `mbstring`, `fileinfo` y `pdo_sqlite`, que normalmen
 
 Para instalar solo se usa `base_datos/instalacion.sql`. Los archivos de `base_datos/migraciones/` son el historial del desarrollo y no hay que ejecutarlos.
 
-Si ya existe una base llamada `ferreteria_el_cruce`, la importación se detiene sin modificarla. En ese caso, respáldala y elimínala, o cámbiale el nombre, antes de importar.
+Si ya importaste el archivo antes, elimina la base ferreteria_el_cruce en phpMyAdmin y vuelve a importarlo. 
+
+phpMyAdmin puede mostrar avisos «#1046 Base de datos no seleccionada» debajo de cada consulta. Si arriba dice «Importación ejecutada exitosamente», la base se creó bien.
 
 Apache debe poder escribir en la carpeta `almacenamiento/`. Sus subcarpetas se crean solas.
 
