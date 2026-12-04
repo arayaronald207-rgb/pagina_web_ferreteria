@@ -1,114 +1,63 @@
 # El Cruce Digital
 
-## Descripción del proyecto
+Sistema web de catálogo y solicitudes de proforma para **Ferretería El Cruce** (Mollejones de Platanares, Pérez Zeledón, Costa Rica).
 
-El Cruce Digital es un proyecto web desarrollado para **Ferretería El Cruce**, ubicada en Mollejones de Platanares, Pérez Zeledón, Costa Rica.
+Proyecto final del curso ISB-32 Programación Avanzada, Facultad de Ingenierías, Universidad Internacional San Isidro Labrador.
 
-Su objetivo es crear un catálogo digital donde los clientes puedan consultar los productos de la ferretería y solicitar cotizaciones sin necesidad de visitar el establecimiento.
+Profesor: MSc. Jeison Eduardo Mena Marín.
 
-El sistema también contará con un panel administrativo para gestionar los productos, las categorías y las solicitudes de los clientes.
+Autor: Ronald Mauricio Araya Oviedo.
 
-Este proyecto forma parte del curso de **Programación Avanzada** y busca ofrecer una solución a una necesidad real del negocio.
+## Qué hace
 
-## Tecnologías utilizadas
+**Área pública**
 
-- **HTML5:** estructura de las páginas.
-- **CSS3:** diseño y estilos personalizados.
-- **Bootstrap 5.3.9:** componentes visuales y diseño responsive.
-- **JavaScript:** navegación e interactividad.
-- **PHP:** lógica del sistema y procesamiento de información.
-- **MySQL:** almacenamiento de datos.
-- **XAMPP:** servidor local con Apache y MySQL.
-- **Git y GitHub:** control de versiones.
+- Catálogo por categorías con búsqueda por nombre, código o descripción.
+- Detalle de cada producto y consulta por WhatsApp.
+- Lista «Mi solicitud» y formulario para pedir una proforma.
+- No muestra precios ni existencias y no procesa pagos.
 
-## Funcionalidades desarrolladas
+**Panel administrativo**
 
-Hasta el momento, el proyecto cuenta con:
+- Resumen con productos, categorías y solicitudes pendientes.
+- Productos: registro, edición, publicación, fotografías, importación desde Excel y acciones masivas (estas últimas, solo para el administrador).
+- Categorías, que se pueden mostrar u ocultar en el catálogo.
+- Solicitudes con sus estados: Pendiente, En proceso, Atendida y Cancelada.
+- Usuarios con rol de administrador o empleado. Solo el administrador gestiona las cuentas.
 
-- Página principal con información e imágenes reales de la ferretería.
-- Diseño adaptable a computadoras, tabletas y teléfonos.
-- Encabezado fijo al desplazarse, con logotipo y buscador.
-- Menú desplegable de categorías conectado a MySQL.
-- Catálogo de productos con búsqueda y filtros por categoría.
-- Página individual de productos publicados, con fotografía, código, descripción
-  completa y consulta por WhatsApp. Búsqueda parcial por nombre, código o descripción.
-- Inicio y cierre de sesión administrativo.
-- Panel administrativo con estadísticas generales.
-- Gestión de categorías.
-- Administración de productos: registro, edición, eliminación con confirmación,
-  publicación, fotografías, búsqueda por nombre, código o descripción, filtros y paginación.
-- Validaciones de formularios y medidas de seguridad.
-- Integración con WhatsApp y Google Maps.
+## Tecnologías
 
-Se utiliza **Bootstrap 5** junto con CSS personalizado para organizar las tarjetas, formularios, tablas y columnas del sistema, manteniendo los colores e identidad de la ferretería.
-
-**Nota:** La carga completa de productos del sistema interno de la ferretería sigue pendiente.
-
-## Funcionalidades pendientes
-
-- Importar y clasificar los productos desde Excel.
-- Autorizar y aplicar la migración 003 para habilitar especificaciones técnicas
-  y fotografías adicionales; el código está preparado y probado con datos temporales.
-- Implementar la lista de productos para cotización.
-- Registrar y administrar solicitudes de cotización.
-- Completar la administración de usuarios.
-- Realizar las pruebas finales y preparar la publicación del sitio web.
+PHP, MariaDB, HTML, CSS, JavaScript y Bootstrap 5.3.9, sobre XAMPP.
 
 ## Requisitos
 
-Para ejecutar el proyecto localmente se necesita:
+- XAMPP con PHP 8.2 y MariaDB 10.4. El proyecto se desarrolló con PHP 8.2.12 y MariaDB 10.4.32.
+- Un navegador actualizado (Chrome, Edge o Firefox).
+- Para las pruebas de navegador (opcional): Python 3, Playwright y Google Chrome.
 
-- XAMPP con PHP, Apache y MySQL.
-- Un navegador web.
-- El código fuente del proyecto.
+El sistema usa `pdo_mysql`, `mbstring`, `fileinfo` y `pdo_sqlite`, que normalmente vienen activas en XAMPP. Para comprobarlas, ejecuta `C:\xampp\php\php.exe -m`. Si falta alguna, quita el punto y coma del inicio de su línea en `C:\xampp\php\php.ini` y reinicia Apache.
 
 ## Instalación
 
-### 1. Descargar el proyecto
+1. Instala XAMPP e inicia **Apache** y **MySQL** desde su panel de control.
+2. Si descargas el proyecto desde GitHub con **Code → Download ZIP**, la carpeta se llama `pagina_web_ferreteria-main`: cámbiale el nombre a `pagina_web_ferreteria`.
+3. Copia la carpeta del proyecto en `C:\xampp\htdocs\pagina_web_ferreteria`.
+4. Abre `http://localhost/phpmyadmin`. Sin seleccionar ninguna base, entra en **Importar** y elige `base_datos/instalacion.sql`. Se crea la base `ferreteria_el_cruce` con datos de demostración.
+5. Copia `.env.example` con el nombre `.env`, en la misma carpeta, y revisa la conexión como se explica abajo.
+6. Abre `http://localhost/pagina_web_ferreteria/public/`.
 
-Descargar el repositorio desde GitHub mediante **Code → Download ZIP** o clonarlo con Git.
+Para instalar solo se usa `base_datos/instalacion.sql`. Los archivos de `base_datos/migraciones/` son el historial del desarrollo y no hay que ejecutarlos.
 
-Colocar la carpeta del proyecto en el directorio `htdocs` de XAMPP.
+Si ya existe una base llamada `ferreteria_el_cruce`, la importación se detiene sin modificarla. En ese caso, respáldala y elimínala, o cámbiale el nombre, antes de importar.
 
-Por ejemplo:
+Apache debe poder escribir en la carpeta `almacenamiento/`. Sus subcarpetas se crean solas.
 
-`C:\xampp\htdocs\pagina_web_ferreteria`
+### Configuración
 
-### 2. Iniciar los servicios
-
-Abrir XAMPP e iniciar:
-
-- Apache
-- MySQL
-
-### 3. Crear la base de datos
-
-Ingresar a:
-
-`http://localhost/phpmyadmin`
-
-Crear una base de datos llamada:
-
-`ferreteria_el_cruce`
-
-Seleccionarla e importar el archivo:
-
-`base_datos/migraciones/001_crear_tablas.sql`
-
-### 4. Configurar la conexión
-
-En la carpeta principal del proyecto, crear una copia del archivo `.env.example` y renombrarla como `.env`.
-
-Configurar los datos de conexión según la instalación local.
-
-Ejemplo para XAMPP:
+El archivo `.env` queda así en una instalación nueva de XAMPP:
 
 ```env
-APP_NAME="FERRETERÍA EL CRUCE"
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://localhost/pagina_web_ferreteria/public
-
+DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=ferreteria_el_cruce
@@ -116,83 +65,65 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-### 5. Abrir la página
+Las seis variables son obligatorias. Si tu MySQL usa otro puerto, usuario o contraseña, cambia esos valores. Las variables `APP_` del archivo de ejemplo se pueden dejar como están.
 
-Desde el navegador, ingresar a:
+El usuario `root` sin contraseña es solo para la instalación local: cámbialo antes de publicar el sitio.
 
-**Página principal:**
+## Cuentas de demostración
 
-`http://localhost/pagina_web_ferreteria/public/`
+Son solo para probar el sistema en tu computadora. Cámbialas antes de publicar el sitio.
 
-**Inicio de sesión administrativo:**
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | `administrador@demo.test` | `5NVU2tqYtS42XDxS` |
+| Empleado | `empleado@demo.test` | `6GghcERYeVJB7RbP` |
 
-`http://localhost/pagina_web_ferreteria/public/iniciar_sesion.php`
+El panel se abre desde «Acceso al personal», al final de las páginas públicas.
 
-### 6. Acceso administrativo
+## Datos de demostración
 
-El repositorio no incluye las credenciales de los usuarios reales.
+- 9 categorías: 7 visibles y 2 ocultas.
+- 91 productos: 90 publicados y 1 oculto. Los códigos son de demostración.
+- 3 solicitudes ficticias en distintos estados.
 
-Para crear un administrador inicial en una instalación local, consultar el archivo:
+Los productos no incluyen fotografías. Puedes agregar una desde el panel: **Productos → Editar → Fotografía**. Se aceptan JPG, PNG y WebP de hasta 5 MB.
 
-`pruebas/PRIMER_ADMINISTRADOR.md`
+## Pruebas (opcional)
 
-### 7. Activar la administración de productos
+Ejecútalas desde la carpeta principal del proyecto. Las que terminan en `_sin_mysql.php` no necesitan la base de datos; las de navegador usan Python, Playwright y Google Chrome:
 
-La migración `base_datos/migraciones/002_codigo_productos.sql` **ya está aplicada en
-el MySQL local del proyecto**. No volver a ejecutarla. El módulo y el catálogo
-utilizan la columna `productos.codigo` y su índice único.
+```text
+C:\xampp\php\php.exe pruebas\probar_filtros_catalogo_sin_mysql.php
+python -m venv tmp\venv-pruebas
+tmp\venv-pruebas\Scripts\python.exe -m pip install playwright
+tmp\venv-pruebas\Scripts\python.exe pruebas\probar_interfaz.py
+```
 
-Solo en una instalación nueva, ejecutar 001 y luego 002 una sola vez. En la base
-existente no repetir ninguna. Acceder con una cuenta autorizada a
-`public/productos.php`; no es necesario cambiar `.env` ni las credenciales.
+- Algunas pruebas usan `C:\xampp2\php\php.exe`; se puede cambiar agregando `C:\xampp\php` al PATH.
+- `pruebas/medir_rendimiento.py` mide el tiempo de carga de las páginas públicas (RNF005).
 
-`003_detalles_productos.sql` está preparada **sin ejecutar**: añade especificaciones
-opcionales y la tabla de fotografías adicionales. El detalle público funciona ya
-con la imagen principal y los datos actuales. Los controles de especificaciones y
-galería se habilitan automáticamente cuando exista el esquema completo de 003.
-Ver [Detalle de productos](pruebas/DETALLE_PRODUCTOS.md) para su alcance y pruebas.
-
-Los requisitos de fotografías, las pruebas con datos temporales y los detalles de
-activación se describen en [Administración de productos](pruebas/ADMINISTRACION_PRODUCTOS.md).
-
-## Estructura del proyecto
+## Estructura
 
 ```text
 pagina_web_ferreteria/
-├── app/                 # Lógica y vistas del sistema
-├── almacenamiento/      # Fotografías privadas de productos
-├── base_datos/          # Script de creación de tablas
-├── config/              # Conexión con MySQL
-├── pruebas/             # Pruebas y documentación
-├── public/
-│   ├── assets/
-│   │   ├── css/         # Estilos personalizados
-│   │   ├── imagenes/    # Imágenes del sitio
-│   │   ├── js/          # JavaScript
-│   │   └── vendor/
-│   │       └── bootstrap/ # Bootstrap 5.3.9
-│   ├── index.php        # Página principal
-│   ├── catalogo.php     # Catálogo de productos
-│   ├── producto.php     # Detalle público de un producto
-│   ├── categorias.php   # Gestión de categorías
-│   ├── productos.php    # Administración de productos
-│   ├── imagen_producto.php # Entrega controlada de fotografías
-│   ├── administracion.php
-│   └── iniciar_sesion.php
-├── .env.example
-└── .htaccess
+├── almacenamiento/        # Fotografías, importaciones y registros (privado)
+├── app/
+│   ├── Servicios/         # Lógica del sistema
+│   └── Vistas/            # Plantillas y vistas del panel
+├── base_datos/
+│   ├── instalacion.sql    # Base completa con datos de demostración
+│   └── migraciones/       # Historial del desarrollo
+├── config/
+│   └── conexion.php       # Conexión con la base de datos
+├── pruebas/               # Pruebas automáticas
+├── public/                # Páginas del sitio y del panel
+│   └── assets/            # Estilos, JavaScript, imágenes y bibliotecas
+├── .env.example           # Configuración de ejemplo
+└── README.md
 ```
 
-## Estado actual
+## Créditos
 
-**Proyecto en desarrollo.**
-
-Actualmente se encuentra implementada la estructura principal del sistema, la conexión con MySQL, el catálogo y el detalle público, la autenticación administrativa, la gestión de categorías, la administración de productos y el diseño responsive. La migración 002 está aplicada. La ampliación de especificaciones y fotografías adicionales requiere autorizar la migración 003.
-
-Las funcionalidades restantes se desarrollarán durante las siguientes etapas del proyecto.
-
-## Autor
-
-**Ronald Araya**
-
-Proyecto académico — Programación Avanzada.
+- Bootstrap 5.3.9 (licencia MIT), incluido de forma local. La licencia está en `public/assets/vendor/bootstrap/LICENSE`.
+- Bootstrap Icons (licencia MIT). La licencia está en `public/assets/vendor/bootstrap-icons/LICENSE`.
+- Los nombres de marcas que aparecen en el sitio pertenecen a sus dueños y se usan solo para indicar qué productos vende la ferretería.
