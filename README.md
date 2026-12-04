@@ -39,6 +39,8 @@ El sistema usa `pdo_mysql`, `mbstring`, `fileinfo` y `pdo_sqlite`, que normalmen
 
 ## Instalación
 
+`C:\xampp` es la ruta habitual. Si XAMPP está en otra carpeta, usa esa ruta en los pasos y comandos.
+
 1. Instala XAMPP e inicia **Apache** y **MySQL** desde su panel de control.
 2. Si descargas el proyecto desde GitHub con **Code → Download ZIP**, la carpeta se llama `pagina_web_ferreteria-main`: cámbiale el nombre a `pagina_web_ferreteria`.
 3. Copia la carpeta del proyecto en `C:\xampp\htdocs\pagina_web_ferreteria`.

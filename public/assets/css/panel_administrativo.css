@@ -128,3 +128,10 @@
 @media (min-width: 1200px) and (max-width: 1499.98px) {
     .panel-categorias > .col-xl-5, .panel-categorias > .col-xl-7 { width: 100%; }
 }
+/* En teléfono, producto, código y cantidad caben sin deslizar. */
+@media (max-width: 540px) {
+    .panel-solicitud-productos { min-width: 0; table-layout: fixed; }
+    .panel-solicitud-productos th[scope="row"] { min-width: 0; }
+    .panel-solicitud-productos th:nth-child(2) { width: 30%; }
+    .panel-solicitud-productos th:last-child { width: 5.25rem; }
+}
