@@ -99,7 +99,7 @@ tmp\venv-pruebas\Scripts\python.exe -m pip install playwright
 tmp\venv-pruebas\Scripts\python.exe pruebas\probar_interfaz.py
 ```
 
-- Algunas pruebas usan `C:\xampp2\php\php.exe`; se puede cambiar agregando `C:\xampp\php` al PATH.
+- Las pruebas de navegador buscan PHP en `CRUCE_PHP`, el PATH, `C:\xampp` y `C:\xampp2`. `CRUCE_EXCEL` es opcional para `probar_importador.py`.
 - `pruebas/medir_rendimiento.py` mide el tiempo de carga de las páginas públicas (RNF005).
 
 ## Estructura

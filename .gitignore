@@ -24,6 +24,9 @@ logs/
 temp/
 tmp/
 
+# Python bytecode
+__pycache__/
+
 # Installed dependencies
 /vendor/
 /node_modules/

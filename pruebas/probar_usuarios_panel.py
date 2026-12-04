@@ -6,9 +6,9 @@ import subprocess
 from urllib.parse import parse_qs, urlparse
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+from probar_lista_solicitud import PHP
 
 ROOT = Path(__file__).resolve().parents[1]
-PHP = r'C:\xampp2\php\php.exe'
 PYTEST = ROOT / 'pruebas/probar_usuarios_sin_mysql.php'
 BASE = 'http://localhost/pagina_web_ferreteria/public/'
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'

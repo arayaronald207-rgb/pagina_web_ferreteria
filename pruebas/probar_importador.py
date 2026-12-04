@@ -1,9 +1,10 @@
 """Prueba el importador solo en la copia temporal SQLite de probar_productos.
-El Excel real se lee, pero todas las escrituras van a la fixture, nunca a MySQL.
+El Excel real (CRUCE_EXCEL, opcional) se lee, pero todas las escrituras van a la fixture, nunca a MySQL.
 """
 from contextlib import closing
 from pathlib import Path
 import json
+import os
 import sqlite3
 from urllib.parse import urlparse, parse_qs
 from xml.sax.saxutils import escape
@@ -11,7 +12,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import probar_productos as fixture
 
 check = fixture.check
-EXCEL = Path(r'C:\Users\Ronald Araya\Downloads\Reporte_De_Inventario (2).xlsx')
+# Excel de inventario a escala real (opcional y privado). Sin CRUCE_EXCEL se omite esa parte.
+EXCEL = Path(os.environ['CRUCE_EXCEL']) if os.environ.get('CRUCE_EXCEL') else None
 
 
 def xlsx(path, rows, dtd=False, bomb=False):
@@ -287,44 +289,48 @@ def run(browser, base, root):
         print('OK permisos de empleado, exclusiones sin guardar, progreso JavaScript y recuperación tras interrupción', flush=True)
 
         # Archivo real: importación solamente dentro de SQLite temporal, en 24 lotes.
-        check(EXCEL.is_file(), 'Se necesita el Excel analizado para la prueba a escala real')
-        job = upload(EXCEL)
-        check(page.locator('tbody tr').count() == 50, 'Vista previa limitada a 50 filas')
-        with closing(sqlite3.connect(root / 'almacenamiento/importaciones' / (job + '.sqlite'))) as work:
-            check(work.execute('SELECT COUNT(*) FROM filas').fetchone()[0] == 4665, '4.665 registros sin título ni totales')
-            check(work.execute("SELECT COUNT(*) FROM filas WHERE error<>'' OR duplicado=1").fetchone()[0] == 0, 'Excel analizado válido')
-            expected = work.execute("SELECT COUNT(*) FROM filas WHERE instr(lower(codigo), 'bk-1037')>0 OR instr(lower(nombre), 'bk-1037')>0").fetchone()[0]
-        page.locator('#buscar-importacion').fill('BK-1037')
-        with page.expect_navigation(wait_until='load'):
-            page.get_by_role('button', name='Buscar', exact=True).click()
-        check(page.locator('#coincidencias-importacion').inner_text() == f'{expected} coincidencias de 4665 registros analizados.', 'Buscar en el archivo completo, no solo en las 50 filas visibles')
-        check('bk-1037' in page.locator('tbody').inner_text(), 'Localizar código original en los 4.665 registros')
-        with page.expect_navigation(wait_until='load'):
-            page.get_by_role('link', name='Limpiar búsqueda y filtros').click()
-        for width in (320, 375, 768, 1440):
-            page.set_viewport_size({'width': width, 'height': 900})
-            check(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Importador responsive {width}')
-            if width in (375, 1440):
-                page.screenshot(path=str(fixture.ARTIFACTS / f'{width}-importador.png'))
-        page.set_viewport_size({'width': 1440, 'height': 900})
-        page.get_by_role('link', name='Siguiente', exact=True).click()
-        check(page.locator('tbody tr').count() == 50, 'Segunda página de vista previa')
-        page.get_by_role('checkbox', name='Excluir fila 54', exact=True).check()
-        page.get_by_role('button', name='Guardar exclusiones de esta página').click()
-        check(post(job, 'confirmar', {'confirmar': '1', 'categoria': '1'}).ok, 'Confirmar categoría existente')
-        done = 0; calls = 0
-        while True:
-            response = post(job, 'lote', json_response=True); check(response.ok, response.text())
-            result = response.json(); summary = result['resumen']; calls += 1
-            check(done <= summary['procesados'] <= done + 200, 'Progreso por filas efectivamente procesadas')
-            done = summary['procesados']
-            if result['estado'] == 'terminado': break
-            check(calls < 30, 'La importación debe terminar')
-        check(calls == 24 and done == 4664, '24 lotes con una exclusión')
-        check(summary['creados'] + summary['omitidos'] == 4664 and summary['revisar'] == 0, 'Resumen cuadra con filas procesadas')
-        check(db.execute('SELECT COUNT(*) FROM productos WHERE id_producto>21 AND visible<>0').fetchone()[0] == 0, 'Todos los importados permanecen ocultos')
-        check(db.execute('SELECT * FROM productos WHERE id_producto<=21 ORDER BY id_producto').fetchall() == original, 'Carga masiva no cambia existentes')
-        check(db.execute("SELECT codigo FROM productos WHERE codigo='bk-1037'").fetchone()[0] == 'bk-1037', 'Minúsculas del Excel real preservadas')
+        excel_real = EXCEL is not None and EXCEL.is_file()
+        if not excel_real:
+            print('OMITIDO archivo real: ' + ('CRUCE_EXCEL no apunta a un archivo existente' if EXCEL else 'CRUCE_EXCEL no está definida')
+                  + '. El resto de la prueba continúa.', flush=True)
+        else:
+            job = upload(EXCEL)
+            check(page.locator('tbody tr').count() == 50, 'Vista previa limitada a 50 filas')
+            with closing(sqlite3.connect(root / 'almacenamiento/importaciones' / (job + '.sqlite'))) as work:
+                check(work.execute('SELECT COUNT(*) FROM filas').fetchone()[0] == 4665, '4.665 registros sin título ni totales')
+                check(work.execute("SELECT COUNT(*) FROM filas WHERE error<>'' OR duplicado=1").fetchone()[0] == 0, 'Excel analizado válido')
+                expected = work.execute("SELECT COUNT(*) FROM filas WHERE instr(lower(codigo), 'bk-1037')>0 OR instr(lower(nombre), 'bk-1037')>0").fetchone()[0]
+            page.locator('#buscar-importacion').fill('BK-1037')
+            with page.expect_navigation(wait_until='load'):
+                page.get_by_role('button', name='Buscar', exact=True).click()
+            check(page.locator('#coincidencias-importacion').inner_text() == f'{expected} coincidencias de 4665 registros analizados.', 'Buscar en el archivo completo, no solo en las 50 filas visibles')
+            check('bk-1037' in page.locator('tbody').inner_text(), 'Localizar código original en los 4.665 registros')
+            with page.expect_navigation(wait_until='load'):
+                page.get_by_role('link', name='Limpiar búsqueda y filtros').click()
+            for width in (320, 375, 768, 1440):
+                page.set_viewport_size({'width': width, 'height': 900})
+                check(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Importador responsive {width}')
+                if width in (375, 1440):
+                    page.screenshot(path=str(fixture.ARTIFACTS / f'{width}-importador.png'))
+            page.set_viewport_size({'width': 1440, 'height': 900})
+            page.get_by_role('link', name='Siguiente', exact=True).click()
+            check(page.locator('tbody tr').count() == 50, 'Segunda página de vista previa')
+            page.get_by_role('checkbox', name='Excluir fila 54', exact=True).check()
+            page.get_by_role('button', name='Guardar exclusiones de esta página').click()
+            check(post(job, 'confirmar', {'confirmar': '1', 'categoria': '1'}).ok, 'Confirmar categoría existente')
+            done = 0; calls = 0
+            while True:
+                response = post(job, 'lote', json_response=True); check(response.ok, response.text())
+                result = response.json(); summary = result['resumen']; calls += 1
+                check(done <= summary['procesados'] <= done + 200, 'Progreso por filas efectivamente procesadas')
+                done = summary['procesados']
+                if result['estado'] == 'terminado': break
+                check(calls < 30, 'La importación debe terminar')
+            check(calls == 24 and done == 4664, '24 lotes con una exclusión')
+            check(summary['creados'] + summary['omitidos'] == 4664 and summary['revisar'] == 0, 'Resumen cuadra con filas procesadas')
+            check(db.execute('SELECT COUNT(*) FROM productos WHERE id_producto>21 AND visible<>0').fetchone()[0] == 0, 'Todos los importados permanecen ocultos')
+            check(db.execute('SELECT * FROM productos WHERE id_producto<=21 ORDER BY id_producto').fetchall() == original, 'Carga masiva no cambia existentes')
+            check(db.execute("SELECT codigo FROM productos WHERE codigo='bk-1037'").fetchone()[0] == 'bk-1037', 'Minúsculas del Excel real preservadas')
         # Regresar al detalle conserva página, búsqueda y categoría sin cargar todo el catálogo.
         db.execute("UPDATE productos SET visible=1 WHERE id_producto>21 AND id_producto<=90"); db.commit()
         page.goto(base + 'catalogo.php?categoria=Herramientas&pagina=2')
@@ -337,7 +343,9 @@ def run(browser, base, root):
         check(page.locator('.producto').count() == 9, 'Paginación fuera de rango se ajusta al resultado filtrado')  # Con 12 por página, los 21 productos quedan en 12 y 9: la última página tiene 9.
         check(not errors, 'Errores JavaScript: ' + repr(errors))
     context.close()
-    print('OK 4.665 registros en copia temporal, 24 lotes, resumen y paginación pública con retorno al detalle', flush=True)
+    if excel_real:
+        print('OK 4.665 registros en copia temporal, 24 lotes y resumen', flush=True)
+    print('OK paginación pública con retorno al detalle', flush=True)
 
 
 if __name__ == '__main__':

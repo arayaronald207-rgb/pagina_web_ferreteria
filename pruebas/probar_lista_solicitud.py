@@ -13,7 +13,9 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'http://localhost/pagina_web_ferreteria/public/'
-PHP = shutil.which('php') or r'C:\xampp2\php\php.exe'
+# PHP: CRUCE_PHP, PATH y las dos ubicaciones habituales de XAMPP, en ese orden.
+RUTAS_PHP = (os.environ.get('CRUCE_PHP'), shutil.which('php'), r'C:\xampp\php\php.exe', r'C:\xampp2\php\php.exe')
+PHP = next((ruta for ruta in RUTAS_PHP if ruta and Path(ruta).is_file()), 'php')
 CHROME = os.environ.get('CRUCE_CHROME', r'C:\Program Files\Google\Chrome\Application\chrome.exe')
 KEY = 'el-cruce:solicitud:v1:' + urlparse(BASE).path
 
